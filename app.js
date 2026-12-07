@@ -149,6 +149,15 @@ function pic(id, { alt = '', ratio = 1.25, fp, sizes = '100vw', eager = false, c
   const set = widths.map(w => `${src(id, w, ratio, fp)} ${w}w`).join(', ');
   return `<div class="frame ${cls}"><img src="${src(id, widths[1], ratio, fp)}" srcset="${set}" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
+// Art-directed hero: landscape crop for wide screens, portrait crop for phones.
+function heroPic(id, alt) {
+  const desk = [1200, 1800, 2400].map(w => `${src(id, w, 0.6, [0.42, 0.38, 1])} ${w}w`).join(', ');
+  const mob = [480, 750, 1100].map(w => `${src(id, w, 1.9, [0.4, 0.42, 1])} ${w}w`).join(', ');
+  return `<div class="frame"><picture>
+    <source media="(min-width: 861px)" srcset="${desk}" sizes="100vw">
+    <img src="${src(id, 750, 1.9, [0.4, 0.42, 1])}" srcset="${mob}" sizes="100vw" alt="${esc(alt)}" fetchpriority="high" decoding="async">
+  </picture></div>`;
+}
 const dots = cs => `<span class="dots" aria-label="Colours: ${cs.map(cap).join(', ')}">${cs.map(c => `<i class="dot" style="background:${COLORS[c]}"></i>`).join('')}</span>`;
 const arrow = '<span class="arr" aria-hidden="true">→</span>';
 
@@ -206,7 +215,7 @@ views.home = () => ({
   dark: true,
   html: `
   <section class="hero" id="hero">
-    <div class="hero-media">${pic(PHOTO.hero, { alt: 'A woman in a cream knit on a windswept coast — LIMITED 19, Drop 01', ratio: 1.1, eager: true, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}</div>
+    <div class="hero-media">${heroPic(PHOTO.hero, 'A woman in a cream knit on a windswept coast — LIMITED 19, Drop 01')}</div>
     <figure class="hero-inset hero-fade">
       ${pic(PHOTO.form, { alt: 'The Form Knit in Stone', sizes: '250px', ratio: 1.33, widths: [300, 500, 700] })}
       <figcaption>L19 / 001 — The Form Knit</figcaption>
