@@ -12,105 +12,111 @@
    -------------------------------------------------------------------------- */
 const CONFIG = {
   currency: 'LE',
-  // Contact details shown across the site. Confirm before launch.
-  // This is a concept demo: contact links point to the studio that built it.
+  // Customer-care inbox used by the Contact page and policy pages.
   email: 'ri3ostudio19@gmail.com',
-  instagramHandle: 'ri3o_studio',
-  studioUrl: 'https://ri3o-studio.vercel.app',
-  // Delivery fees by zone (EGP) and free-delivery threshold.
-  shipping: { cairo: 75, delta: 90, far: 110 },
-  freeShippingOver: 2500,
-  deliveryDays: { cairo: '2–3 business days', delta: '3–5 business days', far: '4–6 business days' },
+  // Brand Instagram handle (without @). Leave empty until the account exists.
+  instagramHandle: '',
   maxQtyPerLine: 5,
-  // Set to an HTTPS endpoint (Shopify app proxy, serverless function, form
-  // backend…) that accepts the order JSON via POST. While null, checkout runs
-  // in clearly-labelled PREVIEW mode: nothing is transmitted, no payment taken.
+  // Set to an HTTPS endpoint that accepts the order JSON via POST to take real
+  // cash-on-delivery orders. While null, checkout runs as a clearly-labelled
+  // preview: nothing is transmitted and no payment is taken.
   orderEndpoint: null,
-  // Card payments must go through a hosted gateway page (e.g. Paymob, Kashier,
-  // Fawry). Set to true only once that redirect is wired up server-side.
+  // Card payment must run through a hosted gateway page (Paymob, Kashier,
+  // Fawry…). The option is hidden until this is true.
   cardPaymentsLive: false,
 };
 
 /* --------------------------------------------------------------------------
    2. CATALOGUE — DROP 01 (names, codes and prices from the original site)
    -------------------------------------------------------------------------- */
+// Editorial photography (Unsplash licence, hotlinked via imgix).
+// Replace with LIMITED 19's own product photography when available.
 const PHOTO = {
-  form: '1576566588028-4147f3842f27',
-  structure: '1618354691373-d851c5c3a990',
-  everyday: '1620799140408-edc6dcb6d633',
-  soft: '1608234807905-4466023792f5',
-  campaign: '1483985988355-763728e1935b',
+  hero: '1587999882859-34b3f313df77',
+  form: '1629580626780-7fe7fb0523e9',
+  structure: '1709920668708-90df0211e4d0',
+  structure2: '1709920694639-81d640bc472f',
+  everyday: '1672239859152-ff064044e0fb',
+  soft: '1604573824419-289a9a10672c',
+  texture: '1588271968087-4c51abe05afc',
+  stack: '1633008004535-b255bab275cc',
+  hanger: '1773747310674-b42a55d72003',
+  sleeve: '1668317508074-5848088bdd0c',
+  field: '1587697058877-cb4af757b114',
+  turtle: '1620828096037-42687961c500',
+  cream: '1574201635302-388dd92a4c3f',
 };
 
 const COLORS = {
-  STONE: '#c8c0b3', OAT: '#ddd2bf', CHARCOAL: '#4a4845', BLACK: '#171716', IVORY: '#efe9de',
+  STONE: '#c8c0b3', OAT: '#ddd2bf', CHARCOAL: '#4a4845', BLACK: '#171716',
 };
 
-// Gallery shots are art-directed crops of each product's photograph.
-const SHOTS = [
-  { label: 'Front' },
-  { label: 'Texture', fp: [0.5, 0.42, 2.2] },
-  { label: 'Detail', fp: [0.5, 0.72, 1.7] },
-  { label: 'Silhouette', fp: [0.5, 0.5, 1.25] },
-];
-
+// Names, codes, prices, descriptions, sizes and colours come from the
+// original LIMITED 19 site. Each piece is offered in its own colour plus the
+// Stone / Black / Charcoal palette the original store offered.
 const PRODUCTS = [
   {
     slug: 'the-form-knit', code: 'L19 / 001', name: 'The Form Knit', price: 750,
-    colors: ['STONE', 'CHARCOAL', 'BLACK'], pictured: 'STONE', tone: 'light',
-    photo: PHOTO.form,
-    short: 'A considered silhouette with a quiet texture.',
-    description: 'A considered silhouette. Quiet texture. Designed to become part of your everyday uniform — easy over a slip skirt, sharp with tailored trousers.',
-    details: ['Relaxed body, dropped shoulder', 'Ribbed crew neck, cuffs and hem', 'Mid-weight knit for layering', 'Hip length'],
-    fit: 'Relaxed fit. True to size; size down for a closer shape.',
+    colors: ['STONE', 'BLACK', 'CHARCOAL'], pictured: 'STONE', tone: 'light',
+    photo: PHOTO.form, hover: { id: PHOTO.form, fp: [0.5, 0.7, 2] },
+    gallery: [
+      { id: PHOTO.form, label: 'Front' },
+      { id: PHOTO.form, fp: [0.5, 0.72, 2.1], label: 'Texture' },
+      { id: PHOTO.form, fp: [0.36, 0.62, 1.6], label: 'Detail' },
+    ],
+    short: 'A considered silhouette. Quiet texture.',
+    description: 'A considered silhouette. Quiet texture. Designed to become part of your everyday uniform.',
+    details: ['Considered silhouette', 'Quiet, textured knit', 'Designed for everyday wear'],
   },
   {
     slug: 'the-structure-knit', code: 'L19 / 002', name: 'The Structure Knit', price: 890,
-    colors: ['CHARCOAL', 'BLACK', 'STONE'], pictured: 'CHARCOAL', tone: 'dark',
-    photo: PHOTO.structure,
-    short: 'A clean shape with deliberate weight.',
-    description: 'A clean shape with a deliberate weight. Nothing added without a reason. A firm, dense knit that holds its line from shoulder to hem.',
-    details: ['Structured, boxy body', 'High ribbed neckline', 'Heavier-gauge knit', 'Slightly cropped length'],
-    fit: 'Boxy fit with a slightly cropped length. True to size.',
+    colors: ['CHARCOAL', 'STONE', 'BLACK'], pictured: 'CHARCOAL', tone: 'dark',
+    photo: PHOTO.structure, hover: { id: PHOTO.structure2 },
+    gallery: [
+      { id: PHOTO.structure, label: 'Front' },
+      { id: PHOTO.structure2, label: 'Seated' },
+      { id: PHOTO.structure, fp: [0.5, 0.8, 2], label: 'Texture' },
+      { id: PHOTO.structure2, fp: [0.42, 0.55, 1.7], label: 'Detail' },
+    ],
+    short: 'A clean shape with a deliberate weight.',
+    description: 'A clean shape with a deliberate weight. Nothing added without a reason.',
+    details: ['Clean, structured shape', 'Deliberate weight', 'Nothing added without a reason'],
   },
   {
     slug: 'the-everyday-layer', code: 'L19 / 003', name: 'The Everyday Layer', price: 820,
-    colors: ['BLACK', 'CHARCOAL', 'OAT'], pictured: 'BLACK', tone: 'dark',
-    photo: PHOTO.everyday,
+    colors: ['BLACK', 'STONE', 'CHARCOAL'], pictured: 'BLACK', tone: 'dark',
+    photo: PHOTO.everyday, hover: { id: PHOTO.everyday, fp: [0.5, 0.48, 2] },
+    gallery: [
+      { id: PHOTO.everyday, label: 'Front' },
+      { id: PHOTO.everyday, fp: [0.5, 0.5, 2], label: 'Texture' },
+      { id: PHOTO.everyday, fp: [0.62, 0.42, 1.6], label: 'Detail' },
+    ],
     short: 'An understated layer built for repeat wear.',
-    description: 'An understated layer built around comfort, proportion and repeat wear. The piece you reach for first on a cold morning.',
-    details: ['Straight, easy body', 'Soft rib trims', 'Light-to-mid weight knit', 'Regular length'],
-    fit: 'Regular fit. True to size.',
+    description: 'An understated layer built around comfort, proportion and repeat wear.',
+    details: ['Understated layer', 'Built around comfort and proportion', 'Made for repeat wear'],
   },
   {
     slug: 'the-soft-form', code: 'L19 / 004', name: 'The Soft Form', price: 950,
-    colors: ['OAT', 'IVORY', 'STONE'], pictured: 'OAT', tone: 'light',
-    photo: PHOTO.soft,
+    colors: ['OAT', 'STONE', 'BLACK', 'CHARCOAL'], pictured: 'OAT', tone: 'light',
+    photo: PHOTO.soft, hover: { id: PHOTO.soft, fp: [0.45, 0.55, 1.9] },
+    gallery: [
+      { id: PHOTO.soft, label: 'Front' },
+      { id: PHOTO.soft, fp: [0.45, 0.55, 1.9], label: 'Texture' },
+      { id: PHOTO.soft, fp: [0.3, 0.75, 1.6], label: 'Detail' },
+    ],
     short: 'Soft in feel. Strong in form.',
-    description: 'Soft in feel. Strong in form. The final piece of the first collection — a generous knit with a brushed hand and a confident volume.',
-    details: ['Generous, oversized body', 'Brushed, soft-touch finish', 'Deep ribbed cuffs', 'Longline length'],
-    fit: 'Oversized fit. Size down for a less voluminous look.',
+    description: 'Soft in feel. Strong in form. The final piece of the first collection.',
+    details: ['Soft in feel', 'Strong, defined form', 'The final piece of Drop 01'],
   },
 ];
 const bySlug = Object.fromEntries(PRODUCTS.map(p => [p.slug, p]));
-
-const SIZE_CHART = [
-  // cm, garment measurements
-  { size: 'S', bust: '104', length: '62', sleeve: '57', fits: 'UK 6–8 / EU 34–36' },
-  { size: 'M', bust: '110', length: '64', sleeve: '58', fits: 'UK 10 / EU 38' },
-  { size: 'L', bust: '116', length: '66', sleeve: '59', fits: 'UK 12 / EU 40' },
-  { size: 'XL', bust: '122', length: '68', sleeve: '60', fits: 'UK 14 / EU 42' },
-];
-const SIZES = SIZE_CHART.map(s => s.size);
+const SIZES = ['S', 'M', 'L', 'XL'];
 
 const GOVERNORATES = [
-  ['Cairo', 'cairo'], ['Giza', 'cairo'], ['Qalyubia', 'cairo'],
-  ['Alexandria', 'delta'], ['Beheira', 'delta'], ['Dakahlia', 'delta'], ['Damietta', 'delta'],
-  ['Gharbia', 'delta'], ['Kafr El Sheikh', 'delta'], ['Monufia', 'delta'], ['Sharqia', 'delta'],
-  ['Ismailia', 'delta'], ['Port Said', 'delta'], ['Suez', 'delta'],
-  ['Faiyum', 'far'], ['Beni Suef', 'far'], ['Minya', 'far'], ['Asyut', 'far'], ['Sohag', 'far'],
-  ['Qena', 'far'], ['Luxor', 'far'], ['Aswan', 'far'], ['Red Sea', 'far'], ['New Valley', 'far'],
-  ['Matrouh', 'far'], ['North Sinai', 'far'], ['South Sinai', 'far'],
+  'Cairo', 'Giza', 'Alexandria', 'Qalyubia', 'Beheira', 'Dakahlia', 'Damietta', 'Gharbia',
+  'Kafr El Sheikh', 'Monufia', 'Sharqia', 'Ismailia', 'Port Said', 'Suez', 'Faiyum',
+  'Beni Suef', 'Minya', 'Asyut', 'Sohag', 'Qena', 'Luxor', 'Aswan', 'Red Sea',
+  'New Valley', 'Matrouh', 'North Sinai', 'South Sinai',
 ];
 
 /* --------------------------------------------------------------------------
@@ -126,7 +132,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
 };
-const IG_URL = `https://www.instagram.com/${CONFIG.instagramHandle}/`;
+const IG_URL = CONFIG.instagramHandle ? `https://www.instagram.com/${CONFIG.instagramHandle}/` : '';
 
 // Unsplash (imgix) URL builder: crops to an exact ratio, optional focal zoom.
 function src(id, w, ratio = 1.25, fp) {
@@ -169,10 +175,6 @@ function setQty(key, qty) {
   else line.qty = Math.min(CONFIG.maxQtyPerLine, qty);
   saveBag();
 }
-function shippingFor(zone, subtotal) {
-  if (subtotal >= CONFIG.freeShippingOver) return 0;
-  return zone ? CONFIG.shipping[zone] : null;
-}
 
 /* --------------------------------------------------------------------------
    5. VIEWS
@@ -183,7 +185,7 @@ function card(p, i, { sizes = '(max-width: 860px) 50vw, 45vw' } = {}) {
     <a class="card-media" href="/product/${p.slug}" data-link aria-label="${esc(p.name)} — ${money(p.price)}">
       <span class="card-num">${p.code}</span>
       ${pic(p.photo, { alt: `${p.name} in ${cap(p.pictured)}`, sizes, cls: 'main' })}
-      ${pic(p.photo, { alt: '', sizes, fp: SHOTS[1].fp, cls: 'alt' })}
+      ${pic(p.hover.id, { alt: '', sizes, fp: p.hover.fp, cls: 'alt' })}
       <span class="card-cta">View piece ${arrow}</span>
     </a>
     <div class="card-info">
@@ -200,34 +202,34 @@ const views = {};
 /* ----- Home ----- */
 views.home = () => ({
   title: 'LIMITED 19 — DROP 01 · Winter Knitwear',
-  description: 'LIMITED 19 is an independent womenswear label. DROP 01: four winter knit pieces, produced in limited quantities. Cash on delivery across Egypt.',
+  description: 'LIMITED 19 is an independent womenswear label. DROP 01: four winter knit pieces in limited production, sizes S–XL. Cash on delivery across Egypt.',
   dark: true,
   html: `
   <section class="hero" id="hero">
-    <div class="hero-media">${pic(PHOTO.soft, { alt: 'The Soft Form knit — LIMITED 19 Drop 01', ratio: 1.1, eager: true, widths: [800, 1200, 1800, 2400] })}</div>
+    <div class="hero-media">${pic(PHOTO.hero, { alt: 'A woman in a cream knit on a windswept coast — LIMITED 19, Drop 01', ratio: 1.1, eager: true, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}</div>
     <figure class="hero-inset hero-fade">
-      ${pic(PHOTO.form, { alt: 'The Form Knit in Stone', sizes: '250px', fp: SHOTS[1].fp, ratio: 1.33, widths: [300, 500, 700] })}
+      ${pic(PHOTO.form, { alt: 'The Form Knit in Stone', sizes: '250px', ratio: 1.33, widths: [300, 500, 700] })}
       <figcaption>L19 / 001 — The Form Knit</figcaption>
     </figure>
     <div class="hero-content">
       <h1 class="display"><span class="hl"><span>Drop</span></span><span class="hl"><span><em>Zero</em> One</span></span></h1>
       <div class="hero-side hero-fade">
         <div class="hero-meta label"><span>Winter 2026</span><span>04 pieces</span><span>Limited production</span></div>
-        <p>Four knit pieces, made in small numbers and not repeated. Quiet in design, considered in weight, built to be worn every cold day of the season.</p>
+        <p>Four knit pieces. One statement. A small, limited collection built around shape, weight and texture — nothing extra, nothing unnecessary.</p>
         <a class="btn btn--light" href="/shop" data-link>Shop the collection ${arrow}</a>
       </div>
     </div>
     <span class="scroll-cue" aria-hidden="true"></span>
   </section>
 
-  <div class="strip" aria-hidden="true"><div class="strip-track">${Array(2).fill(['Drop 01 — available now', 'Cash on delivery across Egypt', `Free delivery over ${money(CONFIG.freeShippingOver)}`, '14-day exchanges', 'Limited production — never restocked']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
+  <div class="strip" aria-hidden="true"><div class="strip-track">${Array(2).fill(['Drop 01 — available now', 'Four pieces. One statement.', 'Limited production', 'Sizes S–XL', 'Cash on delivery across Egypt']).flat().map(t => `<span>${t}</span>`).join('')}</div></div>
 
   <section class="intro-sec" aria-labelledby="introTitle">
     <span class="label rv">LIMITED 19 — an independent label</span>
     <h2 id="introTitle" class="rv d1">Clothing doesn't need to be loud to be remembered. We make <em>small collections</em> of carefully selected pieces — and when they're gone, they're gone.</h2>
     <div class="intro-cols">
       <div class="rv"><h3>Less, but better</h3><p>Every drop is edited down to the pieces that earn their place. No fillers, no endless variations.</p></div>
-      <div class="rv d1"><h3>Limited means limited</h3><p>Each piece is produced in a small, numbered run. We don't restock a drop once it sells through.</p></div>
+      <div class="rv d1"><h3>Limited means limited</h3><p>Each collection is produced in limited quantities. We don't believe in endless drops.</p></div>
       <div class="rv d2"><h3>Made to be worn</h3><p>Shape, weight and texture come first — so you reach for it again and again, all winter long.</p></div>
     </div>
   </section>
@@ -235,27 +237,27 @@ views.home = () => ({
   <section class="collection" id="drop-01" aria-labelledby="dropTitle">
     <div class="sec-head">
       <h2 id="dropTitle" class="display rv">Drop <em>01</em></h2>
-      <p class="rv d1">Four pieces. One statement. Each available in three colours and sizes S to XL.</p>
+      <p class="rv d1">Four pieces. One statement. Sizes S to XL, cash on delivery across Egypt.</p>
     </div>
     <div class="grid">${PRODUCTS.map((p, i) => card(p, i, { sizes: i === 0 || i === 3 ? '(max-width: 860px) 50vw, 58vw' : '(max-width: 860px) 50vw, 42vw' })).join('')}</div>
   </section>
 
   <section class="editorial" aria-labelledby="edTitle">
     <div class="ed-grid">
-      <div class="ed-big rv-img">${pic(PHOTO.campaign, { alt: 'LIMITED 19 Drop 01 campaign', sizes: '(max-width: 860px) 100vw, 58vw' })}</div>
+      <div class="ed-big rv-img">${pic(PHOTO.structure2, { alt: 'The Structure Knit, worn seated — Drop 01 campaign', sizes: '(max-width: 860px) 100vw, 58vw' })}</div>
       <div class="ed-copy">
         <span class="label rv" style="color:rgba(243,240,235,.6)">The campaign — Winter 2026</span>
         <h2 id="edTitle" class="display rv d1">Not made for <em>everyone.</em></h2>
-        <p class="rv d2">LIMITED 19 started with a simple rule: make fewer things, and make them matter. Drop 01 is four ideas about winter dressing — the uniform knit, the structured layer, the everyday piece and the soft statement.</p>
+        <p class="rv d2">LIMITED 19 was built around a simple idea: clothing doesn't need to be loud to be remembered. Drop 01 is four pieces, four ideas — one first statement.</p>
         <p class="rv d2">The shape. The weight. The texture. The way something sits on the body. That's where the work goes.</p>
         <a class="text-link rv d3" href="/about" data-link>Read our story ${arrow}</a>
       </div>
-      <div class="ed-small rv-img">${pic(PHOTO.structure, { alt: 'The Structure Knit, close detail', sizes: '25vw', fp: SHOTS[2].fp, ratio: 1.33 })}</div>
+      <div class="ed-small rv-img">${pic(PHOTO.sleeve, { alt: 'Close detail of a grey knit sleeve', sizes: '25vw', ratio: 1.33 })}</div>
       <p class="ed-quote rv">“Four pieces. One drop. Nothing extra.”</p>
       <div class="ed-row">
-        <div class="rv-img">${pic(PHOTO.everyday, { alt: 'The Everyday Layer', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1.33, cls: 'f1' })}<p class="ed-cap label">L19 / 003 — The Everyday Layer</p></div>
-        <div class="rv-img d1">${pic(PHOTO.soft, { alt: 'The Soft Form, texture detail', sizes: '(max-width: 860px) 100vw, 42vw', ratio: 0.69, fp: [0.5, 0.45, 1.6], cls: 'f2' })}<p class="ed-cap label">L19 / 004 — The Soft Form</p></div>
-        <div class="rv-img d2">${pic(PHOTO.form, { alt: 'The Form Knit', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1, fp: [0.5, 0.55, 1.4], cls: 'f3' })}<p class="ed-cap label">L19 / 001 — The Form Knit</p></div>
+        <div class="rv-img">${pic(PHOTO.texture, { alt: 'Open-knit texture, held close', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1.33, cls: 'f1' })}<p class="ed-cap label">Texture, up close</p></div>
+        <div class="rv-img d1">${pic(PHOTO.field, { alt: 'A woman in a dark knit in an open field', sizes: '(max-width: 860px) 100vw, 42vw', ratio: 0.69, cls: 'f2' })}<p class="ed-cap label">Winter 2026</p></div>
+        <div class="rv-img d2">${pic(PHOTO.stack, { alt: 'Folded knits in neutral tones', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1, cls: 'f3' })}<p class="ed-cap label">The edit</p></div>
       </div>
     </div>
   </section>
@@ -263,18 +265,18 @@ views.home = () => ({
   <section class="pillars" aria-labelledby="pillarsTitle">
     <div class="sec-head" style="border:0">
       <h2 id="pillarsTitle" class="display rv" style="font-size:clamp(40px,5vw,76px)">The <em>details</em></h2>
-      <p class="rv d1">What you can expect from every LIMITED 19 order.</p>
+      <p class="rv d1">What every LIMITED 19 piece is built on.</p>
     </div>
     <div class="pillars-grid">
-      <div class="pillar rv"><span class="num">i.</span><h3>Limited runs</h3><p>Small numbered production for every piece. Once a drop sells through, it isn't remade.</p></div>
-      <div class="pillar rv d1"><span class="num">ii.</span><h3>Considered knits</h3><p>Chosen for hand-feel, weight and how they wear over time. Full care notes on every product page.</p></div>
-      <div class="pillar rv d2"><span class="num">iii.</span><h3>Delivery across Egypt</h3><p>All 27 governorates, ${CONFIG.deliveryDays.cairo} in Cairo & Giza. Pay cash when it arrives. Free over ${money(CONFIG.freeShippingOver)}.</p></div>
-      <div class="pillar rv d3"><span class="num">iv.</span><h3>Easy exchanges</h3><p>14 days to exchange size or colour. Inspect your order at the door before you pay.</p></div>
+      <div class="pillar rv"><span class="num">i.</span><h3>Limited production</h3><p>Each collection is produced in limited quantities. When a drop is gone, it's gone.</p></div>
+      <div class="pillar rv d1"><span class="num">ii.</span><h3>Quiet design</h3><p>The shape. The weight. The texture. Pieces made to be worn again and again.</p></div>
+      <div class="pillar rv d2"><span class="num">iii.</span><h3>Cash on delivery</h3><p>Order online and pay when your pieces arrive, anywhere in Egypt.</p></div>
+      <div class="pillar rv d3"><span class="num">iv.</span><h3>Help with sizing</h3><p>Between sizes? Write to us with your usual size and we'll help you choose.</p></div>
     </div>
   </section>
 
   <section class="closing">
-    ${pic(PHOTO.everyday, { alt: '', ratio: 0.7, widths: [800, 1200, 1800, 2400], fp: [0.5, 0.5, 1.15] })}
+    ${pic(PHOTO.turtle, { alt: '', ratio: 0.7, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}
     <div class="closing-inner">
       <span class="label rv">Drop 01 — while it lasts</span>
       <h2 class="display rv d1">Not more.<br>Just <em>enough.</em></h2>
@@ -284,31 +286,28 @@ views.home = () => ({
 
   <section class="insta" aria-labelledby="igTitle">
     <div class="sec-head">
-      <h2 id="igTitle" class="display rv" style="font-size:clamp(40px,5vw,76px)">@limited<em>19</em></h2>
-      <p class="rv d1">Drop 01, as worn. The campaign and the pieces, up close.</p>
+      <h2 id="igTitle" class="display rv" style="font-size:clamp(40px,5vw,76px)">As <em>worn</em></h2>
+      <p class="rv d1">Drop 01, Winter 2026. Shape, weight and texture, up close.</p>
     </div>
     <div class="insta-grid">
-      ${[[PHOTO.soft, [0.5, 0.4, 1.8]], [PHOTO.form], [PHOTO.campaign, [0.5, 0.5, 1.5]], [PHOTO.structure], [PHOTO.everyday, [0.5, 0.35, 2]], [PHOTO.form, [0.5, 0.7, 2]]]
+      ${[[PHOTO.cream], [PHOTO.structure, [0.5, 0.8, 2]], [PHOTO.hanger], [PHOTO.soft], [PHOTO.texture], [PHOTO.everyday, [0.5, 0.5, 1.6]]]
         .map(([id, fp], i) => `<div class="tile rv ${['', 'd1', 'd2'][i % 3]}">${pic(id, { alt: '', ratio: 1, fp, sizes: '(max-width: 860px) 33vw, 16vw', widths: [300, 500, 700] })}</div>`).join('')}
     </div>
   </section>`,
   mount: mountHome,
 });
 
-function mountHome() {
-  const hero = $('#hero');
-  requestAnimationFrame(() => setTimeout(() => hero && hero.classList.add('ready'), introPlaying ? 900 : 60));
-}
+function mountHome() { /* hero entrance runs in CSS — nothing to wire up */ }
 
 /* ----- Shop ----- */
 views.shop = () => ({
   title: 'Shop Drop 01 — LIMITED 19',
-  description: 'Shop all four pieces of LIMITED 19 Drop 01 — winter knitwear in limited quantities. Sizes S–XL. Cash on delivery across Egypt.',
+  description: 'Shop all four pieces of LIMITED 19 Drop 01 — winter knitwear in limited production, from LE 750. Sizes S–XL. Cash on delivery across Egypt.',
   html: `
   <section class="page-head">
     <span class="label rv">Shop — Drop 01</span>
     <h1 class="display rv d1">The <em>collection</em></h1>
-    <p class="rv d2">Four knit pieces, each in three colours and four sizes. Produced once, in small numbers.</p>
+    <p class="rv d2">Four knit pieces in sizes S to XL. A limited collection — nothing extra, nothing unnecessary.</p>
   </section>
   <div class="shop-bar">
     <div class="chips" role="group" aria-label="Filter by tone">
@@ -351,8 +350,8 @@ views.product = (slug) => {
   const others = PRODUCTS.filter(x => x !== p);
   return {
     title: `${p.name} — ${money(p.price)} · LIMITED 19`,
-    description: `${p.description} Sizes S–XL. ${p.colors.map(cap).join(', ')}. Cash on delivery across Egypt.`,
-    image: src(p.photo, 1200, 0.525),
+    description: `${p.name}, ${money(p.price)}. ${p.description} Sizes S–XL in ${p.colors.map(cap).join(', ')}. Cash on delivery across Egypt.`,
+    image: src(p.photo, 1200, 0.525, [0.5, 0.45, 1]),
     ld: {
       '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.code.replace(/\s/g, ''),
       brand: { '@type': 'Brand', name: 'LIMITED 19' }, description: p.description, image: [src(p.photo, 1200)],
@@ -364,9 +363,9 @@ views.product = (slug) => {
     <section class="pdp">
       <div class="gallery-wrap">
         <div class="gallery" id="gallery" aria-label="${esc(p.name)} images">
-          ${SHOTS.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${pic(p.photo, { alt: `${p.name} — ${s.label.toLowerCase()}`, fp: s.fp, eager: i === 0, sizes: i === 0 ? '(max-width: 960px) 100vw, 58vw' : '(max-width: 960px) 100vw, 29vw' })}</button>`).join('')}
+          ${p.gallery.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${pic(s.id, { alt: `${p.name} — ${s.label.toLowerCase()}`, fp: s.fp, eager: i === 0, sizes: i === 0 ? '(max-width: 960px) 100vw, 58vw' : '(max-width: 960px) 100vw, 29vw' })}</button>`).join('')}
         </div>
-        <div class="gallery-nav" aria-hidden="true">${SHOTS.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
+        <div class="gallery-nav" aria-hidden="true">${p.gallery.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
       </div>
 
       <div class="buy" id="buy">
@@ -378,7 +377,7 @@ views.product = (slug) => {
         <p class="desc">${esc(p.description)}</p>
 
         <div class="opt" id="optColor">
-          <div class="opt-head"><span class="label">Colour <b id="colorName">— select</b></span><span class="fine">Pictured in ${cap(p.pictured)}</span></div>
+          <div class="opt-head"><span class="label">Colour <b id="colorName">— select</b></span><span class="fine">Pictured: ${cap(p.pictured)}</span></div>
           <div class="swatches" role="radiogroup" aria-label="Colour">
             ${p.colors.map(c => `<button type="button" class="swatch" role="radio" aria-checked="false" data-color="${c}" aria-label="${cap(c)}" title="${cap(c)}"><i style="background:${COLORS[c]}"></i></button>`).join('')}
           </div>
@@ -403,16 +402,16 @@ views.product = (slug) => {
         </div>
 
         <ul class="assure">
-          <li>Cash on delivery — inspect before you pay</li>
-          <li>Delivery in ${CONFIG.deliveryDays.cairo} in Cairo & Giza, all of Egypt in up to 6 days</li>
-          <li>14-day size and colour exchanges</li>
+          <li>Cash on delivery across Egypt</li>
+          <li>Every order confirmed by phone before dispatch</li>
+          <li>Limited production</li>
         </ul>
 
         <div class="acc">
-          <details open><summary>Details</summary><div class="acc-body"><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
-          <details><summary>Size &amp; fit</summary><div class="acc-body"><p>${esc(p.fit)}</p><p><button type="button" class="guide-btn" data-open-guide>Open the size guide</button></p></div></details>
-          <details><summary>Material &amp; care</summary><div class="acc-body"><p>Soft-handle winter knit, chosen for warmth without bulk. The exact composition is printed on the garment's care label.</p><ul><li>Hand wash cold or machine wash on a wool cycle</li><li>Dry flat in shape, away from direct heat</li><li>Fold — never hang — to keep the shape</li><li>Cool iron on the reverse if needed</li></ul></div></details>
-          <details><summary>Delivery &amp; exchanges</summary><div class="acc-body"><p>Cairo & Giza: ${money(CONFIG.shipping.cairo)}, ${CONFIG.deliveryDays.cairo}. Alexandria, Delta & Canal: ${money(CONFIG.shipping.delta)}, ${CONFIG.deliveryDays.delta}. Upper Egypt, Red Sea, Sinai, Matrouh & New Valley: ${money(CONFIG.shipping.far)}, ${CONFIG.deliveryDays.far}. Free delivery on orders over ${money(CONFIG.freeShippingOver)}.</p><p>Exchanges within 14 days of delivery for unworn pieces with tags attached. <a href="/shipping-returns" data-link class="link-u" style="border-bottom:1px solid">Full policy</a>.</p></div></details>
+          <details open><summary>Details</summary><div class="acc-body"><p>${esc(p.description)}</p><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
+          <details><summary>Size &amp; fit</summary><div class="acc-body"><p>Available in S, M, L and XL. Between sizes, or want a closer or more relaxed fit? Write to us with your usual size and we'll recommend one.</p><p><button type="button" class="guide-btn" data-open-guide>Open the size guide</button></p></div></details>
+          <details><summary>Material &amp; care</summary><div class="acc-body"><p>Winter knit. The full composition and care instructions are printed on each garment's label.</p><ul><li>Wash cool and gently, as knitwear prefers</li><li>Dry flat, away from direct heat</li><li>Fold rather than hang to keep the shape</li></ul></div></details>
+          <details><summary>Delivery &amp; payment</summary><div class="acc-body"><p>We deliver across Egypt and you pay cash on delivery. Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p><p><a href="/shipping-returns" data-link class="link-u" style="border-bottom:1px solid">Delivery &amp; exchanges</a></p></div></details>
         </div>
       </div>
     </section>
@@ -428,7 +427,7 @@ views.product = (slug) => {
     </div>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-      <div class="lb-head"><span class="label" id="lbCount">1 / ${SHOTS.length}</span><button class="icon-btn" id="lbClose" type="button">Close</button></div>
+      <div class="lb-head"><span class="label" id="lbCount">1 / ${p.gallery.length}</span><button class="icon-btn" id="lbClose" type="button">Close</button></div>
       <div class="lb-stage" id="lbStage"></div>
     </div>`,
     mount: () => mountProduct(p),
@@ -508,10 +507,10 @@ function mountProduct(p) {
 
   const lb = $('#lightbox'); let cur = 0; let lastFocus;
   const showLb = i => {
-    cur = (i + SHOTS.length) % SHOTS.length;
-    $('#lbStage').innerHTML = `${pic(p.photo, { alt: `${p.name} — ${SHOTS[cur].label.toLowerCase()}`, fp: SHOTS[cur].fp, sizes: '80vh', widths: [800, 1200, 1600, 2000] })}
+    const G = p.gallery; cur = (i + G.length) % G.length;
+    $('#lbStage').innerHTML = `${pic(G[cur].id, { alt: `${p.name} — ${G[cur].label.toLowerCase()}`, fp: G[cur].fp, sizes: '80vh', widths: [800, 1200, 1600, 2000] })}
       <button class="lb-arrow lb-prev" type="button" aria-label="Previous image">←</button><button class="lb-arrow lb-next" type="button" aria-label="Next image">→</button>`;
-    $('#lbCount').textContent = `${cur + 1} / ${SHOTS.length}`;
+    $('#lbCount').textContent = `${cur + 1} / ${G.length}`;
     $('.lb-prev', lb).onclick = () => showLb(cur - 1);
     $('.lb-next', lb).onclick = () => showLb(cur + 1);
     afterRender();
@@ -541,10 +540,10 @@ function openGuide() {
     m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'guideTitle');
     m.innerHTML = `<div class="modal-card">
       <div class="modal-head"><div><span class="label muted">Drop 01</span><h2 id="guideTitle">Size guide</h2></div><button class="icon-btn" type="button" data-close>Close</button></div>
-      <p class="fine">Garment measurements in centimetres, measured flat and doubled for bust. Allow ±1 cm.</p>
-      <div class="table-scroll"><table><thead><tr><th>Size</th><th>Bust</th><th>Length</th><th>Sleeve</th><th>Usually fits</th></tr></thead>
-      <tbody>${SIZE_CHART.map(r => `<tr><td><b>${r.size}</b></td><td>${r.bust}</td><td>${r.length}</td><td>${r.sleeve}</td><td>${r.fits}</td></tr>`).join('')}</tbody></table></div>
-      <p class="fine">Between sizes? Take the smaller size for a neater shape, the larger for a relaxed drape. Each product page notes its own fit.</p>
+      <p>Every Drop 01 piece is available in four sizes.</p>
+      <div class="size-row">${SIZES.map(s => `<span>${s}</span>`).join('')}</div>
+      <p class="fine">Each piece has its own fit — the product page describes it. If you're between sizes or want advice, write to us with your usual size and height and we'll recommend the right one before you order.</p>
+      <a class="btn btn--ghost" href="/contact" data-link>Ask about sizing</a>
     </div>`;
     document.body.appendChild(m);
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]')) closeGuide(); });
@@ -562,7 +561,7 @@ views.about = () => ({
   dark: true,
   html: `
   <section class="about-hero">
-    ${pic(PHOTO.campaign, { alt: 'LIMITED 19 campaign', ratio: 0.66, eager: true, widths: [800, 1200, 1800, 2400] })}
+    ${pic(PHOTO.field, { alt: 'A woman in a dark knit in an open field', ratio: 0.66, eager: true, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}
     <div class="about-hero-inner">
       <span class="label">About — Est. 2026</span>
       <h1 class="display">Not made<br>for <em>everyone.</em></h1>
@@ -570,18 +569,18 @@ views.about = () => ({
   </section>
   <section class="chapters">
     ${[
-      ['The idea', 'Less,<br><em>but better.</em>', "LIMITED 19 was built around a simple idea: clothing doesn't need to be loud to be remembered. We create small, intentional collections where every piece has a purpose.", PHOTO.form],
+      ['The idea', 'Less,<br><em>but better.</em>', "LIMITED 19 was built around a simple idea: clothing doesn't need to be loud to be remembered. We create small, intentional collections where every piece has a purpose.", PHOTO.cream],
       ['The rule', 'Limited means<br><em>limited.</em>', "We don't believe in endless drops. Each collection is produced in limited quantities and never restocked. This is about making every piece matter — to us, and to the person who wears it.", PHOTO.structure],
-      ['The approach', 'Quiet<br><em>design.</em>', 'The shape. The weight. The texture. The way something sits on the body. The goal is simple: make something you want to wear again and again.', PHOTO.everyday],
-      ['The future', 'This is<br><em>only 01.</em>', 'Drop 01 is the beginning. Four pieces. Four ideas. One first statement. There will be more — but never too much.', PHOTO.soft],
+      ['The approach', 'Quiet<br><em>design.</em>', 'The shape. The weight. The texture. The way something sits on the body. The goal is simple: make something you want to wear again and again.', PHOTO.texture],
+      ['The future', 'This is<br><em>only 01.</em>', 'Drop 01 is the beginning. Four pieces. Four ideas. One first statement. There will be more — but never too much.', PHOTO.stack],
     ].map(([k, h, t, id], i) => `
       <article class="chapter">
-        <div class="chapter-media rv-img">${pic(id, { alt: '', sizes: '(max-width: 860px) 100vw, 50vw', fp: i % 2 ? SHOTS[1].fp : undefined })}</div>
+        <div class="chapter-media rv-img">${pic(id, { alt: '', sizes: '(max-width: 860px) 100vw, 50vw' })}</div>
         <div class="chapter-copy"><span class="label muted rv">0${i + 1} — ${k}</span><h2 class="display rv d1">${h}</h2><p class="rv d2">${t}</p></div>
       </article>`).join('')}
   </section>
   <section class="closing" style="min-height:70vh">
-    ${pic(PHOTO.soft, { alt: '', ratio: 0.7, fp: [0.5, 0.5, 1.3], widths: [800, 1200, 1800] })}
+    ${pic(PHOTO.hero, { alt: '', ratio: 0.7, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}
     <div class="closing-inner"><h2 class="display rv">Four pieces.<br><em>One drop.</em></h2><a class="btn btn--light rv d1" href="/shop" data-link>Shop the collection ${arrow}</a></div>
   </section>`,
 });
@@ -604,7 +603,7 @@ views.checkout = () => {
           <div class="steps label"><a href="#" data-open-bag>Bag</a><span>/</span><span aria-current="step">Details &amp; delivery</span><span>/</span><span>Confirmation</span></div>
           <h1>Checkout</h1>
         </div>
-        ${preview ? `<div class="notice" role="note"><span><b>Demo store.</b> LIMITED 19 is a concept storefront designed and built by <a href="${CONFIG.studioUrl}" target="_blank" rel="noopener" style="border-bottom:1px solid">RI3O Studio</a>. You can try the full checkout — orders placed here are not processed and no payment is taken.</span></div>` : ''}
+        ${preview ? `<div class="notice" role="note"><span><b>Online ordering opens soon.</b> You can review your order here, but checkout is in preview: no order will be placed and no payment taken.</span></div>` : ''}
         <form id="coForm" novalidate>
           <fieldset>
             <legend>Contact</legend>
@@ -618,7 +617,7 @@ views.checkout = () => {
             <legend>Delivery address</legend>
             <div class="fields">
               <div class="field full" id="f-gov"><label for="gov">Governorate</label>
-                <select id="gov" name="gov" autocomplete="address-level1" required><option value="">Select governorate</option>${GOVERNORATES.map(([g]) => `<option>${g}</option>`).join('')}</select>
+                <select id="gov" name="gov" autocomplete="address-level1" required><option value="">Select governorate</option>${GOVERNORATES.map(g => `<option>${g}</option>`).join('')}</select>
                 <span class="msg">Please select your governorate.</span></div>
               ${field('area', 'City / area', { auto: 'address-level2', placeholder: 'e.g. Zamalek, Smouha, New Cairo', full: true })}
               ${field('street', 'Street address', { auto: 'address-line1', placeholder: 'Street name and building number', full: true })}
@@ -630,13 +629,13 @@ views.checkout = () => {
           <fieldset style="margin-top:34px">
             <legend>Payment</legend>
             <div class="pay-opts">
-              <label class="pay"><input type="radio" name="pay" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay the courier in cash when your order arrives. Inspect before paying.</small></span><span class="tag">Available</span></label>
-              <label class="pay ${CONFIG.cardPaymentsLive ? '' : 'disabled'}"><input type="radio" name="pay" value="card" ${CONFIG.cardPaymentsLive ? '' : 'disabled'}><span><strong>Card — Visa / Mastercard</strong><small>Paid on the payment provider's secure page. We never see or store your card details.</small></span><span class="tag">${CONFIG.cardPaymentsLive ? 'Secure' : 'At launch'}</span></label>
+              <label class="pay"><input type="radio" name="pay" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span></label>
+              ${CONFIG.cardPaymentsLive ? `<label class="pay"><input type="radio" name="pay" value="card"><span><strong>Card — Visa / Mastercard</strong><small>Paid on our payment provider's secure page. We never see or store your card details.</small></span></label>` : ''}
             </div>
-            ${CONFIG.cardPaymentsLive ? '' : `<p class="fine">Online card payment will open when the store's payment gateway is connected. Cash on delivery is available for every order today.</p>`}
+            <p class="fine">Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p>
           </fieldset>
           <div style="margin-top:34px;display:grid;gap:14px">
-            <button class="btn btn--block" type="submit" id="placeBtn">${preview ? 'Place demo order' : 'Place order'} — <span id="placeTotal"></span></button>
+            <button class="btn btn--block" type="submit" id="placeBtn">${preview ? 'Review order (preview)' : 'Place order'} — <span id="placeTotal"></span></button>
             <p class="fine">By placing your order you agree to our <a href="/terms" data-link style="border-bottom:1px solid">terms of sale</a> and <a href="/privacy" data-link style="border-bottom:1px solid">privacy policy</a>.</p>
           </div>
         </form>
@@ -658,21 +657,17 @@ function field(id, label, { type = 'text', auto = '', optional = false, full = f
 
 function mountCheckout() {
   const form = $('#coForm'); if (!form) return;
-  const zoneOf = g => (GOVERNORATES.find(x => x[0] === g) || [])[1];
   const draw = () => {
-    const sub = bagSubtotal(); const zone = zoneOf(form.gov.value);
-    const ship = shippingFor(zone, sub);
-    const total = sub + (ship || 0);
+    const sub = bagSubtotal();
     $('#coDetail').innerHTML = `
       ${bag.map(l => { const p = bySlug[l.slug]; return `<div class="co-line"><div class="frame"><span class="q">${l.qty}</span><img src="${src(p.photo, 200)}" alt="" class="is-loaded"></div><div><h3>${esc(p.name)}</h3><small>${cap(l.color)} · ${l.size}</small></div><span class="price">${money(p.price * l.qty)}</span></div>`; }).join('')}
       <div class="co-sums">
         <div class="sum-row"><span>Subtotal</span><strong>${money(sub)}</strong></div>
-        <div class="sum-row"><span>Delivery${zone ? ` — ${esc(form.gov.value)}` : ''}</span><strong>${ship === 0 ? 'Free' : ship == null ? 'Select governorate' : money(ship)}</strong></div>
-        ${zone ? `<div class="sum-row fine"><span>Estimated arrival</span><span>${CONFIG.deliveryDays[zone]}</span></div>` : ''}
-        <div class="sum-row total"><span>Total</span><strong>${money(total)}</strong></div>
+        <div class="sum-row"><span>Delivery${form.gov.value ? ` — ${esc(form.gov.value)}` : ''}</span><span>Confirmed by phone</span></div>
+        <div class="sum-row total"><span>Total before delivery</span><strong>${money(sub)}</strong></div>
       </div>`;
-    $('#placeTotal').textContent = money(total);
-    $('#coToggleTotal').textContent = money(total);
+    $('#placeTotal').textContent = money(sub);
+    $('#coToggleTotal').textContent = money(sub);
   };
   draw();
   checkoutRedraw = draw;
@@ -705,7 +700,7 @@ function mountCheckout() {
     e.preventDefault();
     const bad = Object.keys(rules).filter(k => !validate(k));
     if (bad.length) { form[bad[0]].focus(); toast('Please check the highlighted fields'); return; }
-    const zone = zoneOf(form.gov.value); const sub = bagSubtotal(); const ship = shippingFor(zone, sub);
+    const sub = bagSubtotal();
     const order = {
       ref: 'L19-' + Date.now().toString(36).toUpperCase().slice(-6),
       createdAt: new Date().toISOString(),
@@ -713,10 +708,10 @@ function mountCheckout() {
       address: { governorate: form.gov.value, area: form.area.value.trim(), street: form.street.value.trim(), apartment: form.apt.value.trim(), landmark: form.landmark.value.trim(), notes: form.notes.value.trim() },
       payment: 'cash_on_delivery',
       items: bag.map(l => ({ code: bySlug[l.slug].code, name: bySlug[l.slug].name, color: l.color, size: l.size, qty: l.qty, unitPrice: bySlug[l.slug].price })),
-      subtotal: sub, shipping: ship, total: sub + ship, currency: 'EGP',
+      subtotal: sub, shipping: 'to be confirmed by phone', total: sub, currency: 'EGP',
       preview: !CONFIG.orderEndpoint,
     };
-    const btn = $('#placeBtn'); btn.disabled = true; btn.textContent = 'Placing order…';
+    const btn = $('#placeBtn'); btn.disabled = true; btn.textContent = CONFIG.orderEndpoint ? 'Placing order…' : 'Preparing preview…';
     if (CONFIG.orderEndpoint) {
       try {
         const r = await fetch(CONFIG.orderEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order) });
@@ -746,12 +741,12 @@ views.confirmation = () => {
     html: `
     <section class="confirm">
       <div class="confirm-copy">
-        <span class="label muted">${o.preview ? 'Demo order — not processed' : 'Order received'}</span>
-        <h1 class="display">Thank you,<br><em>${esc(o.customer.name.split(' ')[0])}.</em></h1>
+        <span class="label muted">${o.preview ? 'Order preview' : 'Order received'}</span>
+        <h1 class="display">${o.preview ? 'Almost' : 'Thank you,'}<br><em>${o.preview ? 'there.' : esc(o.customer.name.split(' ')[0]) + '.'}</em></h1>
         ${o.preview
-          ? `<p>This is the confirmation a customer would see. Because LIMITED 19 is a demo store, <b>this order was not processed — nothing will be delivered or charged</b>.</p><p>Want a store like this for your brand? <a href="${CONFIG.studioUrl}" target="_blank" rel="noopener" style="border-bottom:1px solid">Talk to RI3O Studio</a>.</p>`
+          ? `<p>Thank you, ${esc(o.customer.name.split(' ')[0])}. Online ordering for LIMITED 19 opens soon — <b>this was a preview, so no order was placed and nothing will be delivered or charged.</b></p><p>Your bag has been cleared. Here's what your order would look like:</p>`
           : `<p>We've received your order. Our team will call ${esc(o.customer.phone)} to confirm the details before it ships. You'll pay the courier in cash on delivery.</p>`}
-        <p>Reference <b>${esc(o.ref)}</b></p>
+        ${o.preview ? '' : `<p>Reference <b>${esc(o.ref)}</b></p>`}
         <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/shop" data-link>Continue shopping ${arrow}</a><a class="btn btn--ghost" href="/shipping-returns" data-link>Delivery info</a></div>
       </div>
       <div class="confirm-box">
@@ -759,8 +754,8 @@ views.confirmation = () => {
         ${o.items.map(i => `<div class="sum-row"><span>${esc(i.name)} — ${cap(i.color)}, ${i.size} × ${i.qty}</span><strong>${money(i.unitPrice * i.qty)}</strong></div>`).join('')}
         <dl class="kv" style="border-top:1px solid var(--line);padding-top:16px">
           <dt>Subtotal</dt><dd>${money(o.subtotal)}</dd>
-          <dt>Delivery</dt><dd>${o.shipping ? money(o.shipping) : 'Free'}</dd>
-          <dt><b>Total</b></dt><dd><b>${money(o.total)}</b></dd>
+          <dt>Delivery</dt><dd>Confirmed by phone</dd>
+          <dt><b>Total before delivery</b></dt><dd><b>${money(o.total)}</b></dd>
           <dt>Payment</dt><dd>Cash on delivery</dd>
           <dt>Deliver to</dt><dd>${esc([o.address.street, o.address.apartment, o.address.area, o.address.governorate].filter(Boolean).join(', '))}</dd>
           <dt>Phone</dt><dd>${esc(o.customer.phone)}</dd>
@@ -785,47 +780,40 @@ const prose = (title, kicker, sections, extra = '') => ({
   </section>`,
 });
 
-views['shipping-returns'] = () => prose('Shipping & returns', 'Help', [
-  ['delivery', 'Delivery across Egypt', `<p>We deliver to all 27 governorates with a tracked courier. Orders are confirmed by phone before dispatch.</p>
-    <div class="table-scroll"><table><thead><tr><th>Zone</th><th>Fee</th><th>Arrives in</th></tr></thead><tbody>
-    <tr><td>Cairo, Giza & Qalyubia</td><td>${money(CONFIG.shipping.cairo)}</td><td>${CONFIG.deliveryDays.cairo}</td></tr>
-    <tr><td>Alexandria, Delta & Canal</td><td>${money(CONFIG.shipping.delta)}</td><td>${CONFIG.deliveryDays.delta}</td></tr>
-    <tr><td>Upper Egypt, Red Sea, Sinai, Matrouh & New Valley</td><td>${money(CONFIG.shipping.far)}</td><td>${CONFIG.deliveryDays.far}</td></tr>
-    </tbody></table></div><p>Delivery is free on orders over ${money(CONFIG.freeShippingOver)}.</p>`],
-  ['payment', 'Payment', `<p>Pay in cash to the courier on delivery. You're welcome to inspect your pieces at the door before paying. Online card payment (Visa / Mastercard) will be offered through a secure hosted payment page once it launches.</p>`],
-  ['exchanges', 'Exchanges & returns', `<ul><li>Exchange size or colour within 14 days of delivery, subject to availability.</li><li>Pieces must be unworn, unwashed, with original tags and packaging.</li><li>Faulty or incorrect items are exchanged or refunded at no cost to you.</li><li>To start an exchange, contact us with your order reference.</li></ul>`],
-  ['sizing', 'Size guide', `<p>Garment measurements in centimetres. Each product page notes its own fit.</p><div class="table-scroll"><table><thead><tr><th>Size</th><th>Bust</th><th>Length</th><th>Sleeve</th><th>Usually fits</th></tr></thead><tbody>${SIZE_CHART.map(r => `<tr><td>${r.size}</td><td>${r.bust}</td><td>${r.length}</td><td>${r.sleeve}</td><td>${r.fits}</td></tr>`).join('')}</tbody></table></div>`],
+views['shipping-returns'] = () => prose('Delivery & exchanges', 'Help', [
+  ['delivery', 'Delivery across Egypt', `<p>We deliver across Egypt. After you order, we call you to confirm your pieces, sizes and address, along with the delivery fee and expected timing for your area. Nothing is dispatched until you've confirmed.</p>`],
+  ['payment', 'Payment', `<p>Pay in cash when your order arrives. ${CONFIG.cardPaymentsLive ? 'You can also pay by card on our payment provider\'s secure page.' : ''}</p>`],
+  ['exchanges', 'Exchanges', `<p>If a piece doesn't fit, write to us with your order details and we'll do our best to arrange an exchange for another size. Because every collection is produced in limited quantities, exchanges depend on availability.</p>`],
+  ['sizing', 'Size guide', `<p>Every Drop 01 piece is available in S, M, L and XL, and each product page describes its own fit. Between sizes? <a href="/contact" data-link>Write to us</a> with your usual size and height and we'll recommend one.</p>`],
 ]);
 
 views.privacy = () => prose('Privacy policy', 'Legal', [
   ['collect', 'What we collect', `<p>When you place an order we collect your name, mobile number, optional email and delivery address. We use these only to confirm, deliver and support your order.</p>`],
-  ['share', 'Who we share it with', `<p>Your name, phone and address are shared with our delivery partner to complete your delivery. We never sell your data.</p>`],
+  ['share', 'Who we share it with', `<p>Your name, phone and address are shared only with the courier who delivers your order. We never sell your data.</p>`],
   ['storage', 'On this device', `<p>Your shopping bag is saved in your browser's local storage so it's still there when you return. No advertising or tracking cookies are used on this site.</p>`],
-  ['rights', 'Your choices', `<p>You can ask us to view, correct or delete your information at any time by emailing <span class="mail-text"></span>.</p>`],
+  ['rights', 'Your choices', `<p>You can ask us to view, correct or delete your information at any time by writing to <span class="mail-text"></span>.</p>`],
 ]);
 
 views.terms = () => prose('Terms of sale', 'Legal', [
   ['orders', 'Orders', `<p>An order is confirmed once our team has verified it by phone. Because every drop is produced in limited quantities, we may cancel an order if a piece sells out before confirmation — you won't be charged.</p>`],
-  ['prices', 'Prices', `<p>Prices are in Egyptian pounds and include applicable taxes. Delivery fees are shown at checkout before you place your order.</p>`],
-  ['delivery', 'Delivery & payment', `<p>See <a href="/shipping-returns" data-link>shipping & returns</a> for fees, timings, payment and exchange conditions.</p>`],
-  ['contact', 'Contact', `<p>Questions about an order? Email <span class="mail-text"></span>.</p>`],
+  ['prices', 'Prices', `<p>Prices are in Egyptian pounds. The delivery fee for your area is confirmed with you by phone before your order is dispatched.</p>`],
+  ['delivery', 'Delivery & payment', `<p>See <a href="/shipping-returns" data-link>delivery & exchanges</a> for how delivery, payment and exchanges work.</p>`],
+  ['contact', 'Contact', `<p>Questions about an order? Write to <span class="mail-text"></span>.</p>`],
 ]);
 
 views.contact = () => ({
   title: 'Contact — LIMITED 19',
-  description: 'LIMITED 19 is a concept store by RI3O Studio. Contact the studio about building a store like this.',
+  description: 'Questions about sizing, an order or delivery? Write to LIMITED 19 customer care.',
   html: `
   <section class="prose-page">
-    <div class="prose-nav"><span class="label muted">Help</span><h1 class="display">Contact</h1></div>
+    <div class="prose-nav"><span class="label muted">Customer care</span><h1 class="display">Write <em>to us</em></h1></div>
     <div class="prose">
-      <section><p style="font:300 clamp(26px,3vw,38px)/1.2 var(--serif);color:var(--ink)">LIMITED 19 is a concept fashion store, designed and built by RI3O Studio. Want one like it for your brand? Get in touch with the studio.</p></section>
+      <section><p style="font:300 clamp(26px,3vw,38px)/1.2 var(--serif);color:var(--ink)">Questions about sizing, an order or delivery? Send us a note — include your usual size if it's about fit.</p></section>
       <div class="contact-grid">
-        <div><span class="label muted">Email the studio</span><a class="mail-link" href="#" data-mail style="border:0"></a></div>
-        <div><span class="label muted">Instagram</span><a href="${IG_URL}" target="_blank" rel="noopener" style="border:0">@${esc(CONFIG.instagramHandle)}</a></div>
-        <div><span class="label muted">Studio website</span><a href="${CONFIG.studioUrl}" target="_blank" rel="noopener" style="border:0">ri3o-studio.vercel.app</a></div>
-        <div><span class="label muted">Based in</span><span>Cairo, Egypt</span></div>
+        <div><span class="label muted">Sizing advice</span><span>Tell us your usual size and height and which piece you're considering.</span></div>
+        <div><span class="label muted">Orders &amp; delivery</span><span>Cash on delivery across Egypt. Every order is confirmed by phone.</span></div>
       </div>
-      <section><a class="btn" href="${CONFIG.studioUrl}" target="_blank" rel="noopener">Start a project with RI3O ${arrow}</a></section>
+      <section><a class="btn" href="#" data-mail>Email customer care ${arrow}</a></section>
     </div>
   </section>`,
 });
@@ -948,10 +936,8 @@ const revealIO = 'IntersectionObserver' in window && !reduced
 function afterRender() {
   $$('img').forEach(img => { if (img.complete && img.naturalWidth) img.classList.add('is-loaded'); });
   $$('.rv:not(.in), .rv-img:not(.in)').forEach(el => revealIO ? revealIO.observe(el) : el.classList.add('in'));
-  $$('[data-mail]').forEach(a => { a.href = `mailto:${CONFIG.email}`; if (!a.textContent.trim() || a.classList.contains('mail-link')) a.textContent = a.classList.contains('mail-link') ? CONFIG.email : a.textContent || 'Email'; });
-  $$('.mail-text').forEach(s => { s.innerHTML = `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`; });
-  $$('[data-ig]').forEach(a => { a.href = IG_URL; });
-  $$('[data-studio]').forEach(a => { a.href = CONFIG.studioUrl; });
+  $$('[data-mail]').forEach(a => { a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('LIMITED 19 — customer care')}`; });
+  $$('.mail-text').forEach(s => { s.innerHTML = `<a href="/contact" data-link>customer care</a>`; });
 }
 
 // Navigation appearance
@@ -1043,9 +1029,7 @@ function renderBag() {
       <div class="bag-empty-grid">${PRODUCTS.slice(0, 2).map(p => `<a href="/product/${p.slug}" data-link>${pic(p.photo, { alt: '', sizes: '200px', widths: [300, 400, 600] })}<span>${esc(p.name)} — ${money(p.price)}</span></a>`).join('')}</div></div>`;
     $('#bagFoot').innerHTML = ''; $('#bagFoot').hidden = true; afterRender(); return;
   }
-  const left = CONFIG.freeShippingOver - sub;
   $('#bagBody').innerHTML = `
-    <div class="ship-meter"><span>${left > 0 ? `You're <b>${money(left)}</b> away from free delivery.` : 'Your order qualifies for <b>free delivery</b>.'}</span><span class="bar"><i style="width:${Math.min(100, sub / CONFIG.freeShippingOver * 100)}%"></i></span></div>
     ${bag.map(l => { const p = bySlug[l.slug]; return `
     <div class="line">
       <a href="/product/${p.slug}" data-link>${pic(p.photo, { alt: p.name, sizes: '92px', widths: [200, 300, 400] })}</a>
@@ -1065,9 +1049,9 @@ function renderBag() {
   $('#bagFoot').hidden = false;
   $('#bagFoot').innerHTML = `
     <div class="sum-row"><span>Subtotal</span><strong>${money(sub)}</strong></div>
-    <div class="sum-row fine"><span>Delivery</span><span>${left <= 0 ? 'Free' : 'Calculated at checkout'}</span></div>
+    <div class="sum-row fine"><span>Delivery</span><span>Confirmed by phone</span></div>
     <button class="btn btn--block" id="goCheckout" type="button">Checkout — ${money(sub)} ${arrow}</button>
-    <p class="fine" style="text-align:center">Cash on delivery · 14-day exchanges</p>`;
+    <p class="fine" style="text-align:center">Cash on delivery across Egypt</p>`;
   afterRender();
   // keep checkout summary in sync if open
   if (document.body.dataset.view === 'checkout') { if (!bag.length) render('/checkout'); else if (checkoutRedraw) checkoutRedraw(); }
@@ -1083,17 +1067,6 @@ function toast(msg) {
 /* --------------------------------------------------------------------------
    8. BOOT
    -------------------------------------------------------------------------- */
-const intro = $('#intro');
-let introPlaying = false;
-let seen = false; try { seen = sessionStorage.getItem('l19_intro') === '1'; } catch { /* ignore */ }
-if (location.pathname === '/' && !seen && !reduced) {
-  introPlaying = true;
-  try { sessionStorage.setItem('l19_intro', '1'); } catch { /* ignore */ }
-  setTimeout(() => { intro.classList.add('done'); introPlaying = false; }, 1300);
-} else {
-  intro.classList.add('skip-intro');
-}
-
 $('#year').textContent = new Date().getFullYear();
 $('#footerProducts').innerHTML = PRODUCTS.map(p => `<li><a href="/product/${p.slug}" data-link>${esc(p.name)}</a></li>`).join('') + '<li><a href="/shop" data-link>Shop all</a></li>';
 
