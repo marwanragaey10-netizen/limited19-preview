@@ -257,6 +257,7 @@ main.leaving .page { opacity: 0; transition: opacity .22s var(--ease); }
   .hero-inset { display: none; }
   .hero-side p { font-size: 14.5px; }
   .hero-side .btn { width: 100%; }
+  .hero-media .frame::after { background: linear-gradient(180deg, rgba(14,14,13,.4) 0%, rgba(14,14,13,0) 22%, rgba(14,14,13,.1) 38%, rgba(14,14,13,.86) 100%); }
   .scroll-cue { display: none; }
 }
 

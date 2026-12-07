@@ -137,7 +137,7 @@ const IG_URL = CONFIG.instagramHandle ? `https://www.instagram.com/${CONFIG.inst
 // Unsplash (imgix) URL builder: crops to an exact ratio, optional focal zoom.
 function src(id, w, ratio = 1.25, fp) {
   const h = Math.round(w * ratio);
-  let u = `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=78`;
+  let u = `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=72`;
   if (fp) u += `&crop=focalpoint&fp-x=${fp[0]}&fp-y=${fp[1]}&fp-z=${fp[2]}`;
   return u;
 }
@@ -145,10 +145,17 @@ function src(id, w, ratio = 1.25, fp) {
  * Responsive <img> inside a texture frame.
  * sizes: CSS sizes attribute. ratio: height / width. eager: above the fold.
  */
-function pic(id, { alt = '', ratio = 1.25, fp, sizes = '100vw', eager = false, cls = '', widths = [480, 800, 1200, 1600] } = {}) {
+function pic(id, { alt = '', ratio = 1.25, fp, sizes = '100vw', eager = false, cls = '', widths = [480, 800, 1200, 1600], defer = false } = {}) {
   const set = widths.map(w => `${src(id, w, ratio, fp)} ${w}w`).join(', ');
-  return `<div class="frame ${cls}"><img src="${src(id, widths[1], ratio, fp)}" srcset="${set}" sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  // defer: secondary hover image, fetched only when a pointer first hovers its card
+  const a = defer ? `data-src="${src(id, widths[1], ratio, fp)}" data-srcset="${set}"` : `src="${src(id, widths[1], ratio, fp)}" srcset="${set}"`;
+  return `<div class="frame ${cls}"><img ${a} sizes="${sizes}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
+document.addEventListener('pointerover', e => {
+  const c = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.card');
+  if (!c) return;
+  c.querySelectorAll('img[data-src]').forEach(i => { i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); });
+}, { passive: true });
 // Art-directed hero: landscape crop for wide screens, portrait crop for phones.
 function heroPic(id, alt) {
   const desk = [1200, 1800, 2400].map(w => `${src(id, w, 0.6, [0.42, 0.38, 1])} ${w}w`).join(', ');
@@ -194,7 +201,7 @@ function card(p, i, { sizes = '(max-width: 860px) 50vw, 45vw' } = {}) {
     <a class="card-media" href="/product/${p.slug}" data-link aria-label="${esc(p.name)} — ${money(p.price)}">
       <span class="card-num">${p.code}</span>
       ${pic(p.photo, { alt: `${p.name} in ${cap(p.pictured)}`, sizes, cls: 'main' })}
-      ${pic(p.hover.id, { alt: '', sizes, fp: p.hover.fp, cls: 'alt' })}
+      ${pic(p.hover.id, { alt: '', sizes, fp: p.hover.fp, cls: 'alt', defer: true })}
       <span class="card-cta">View piece ${arrow}</span>
     </a>
     <div class="card-info">
@@ -417,7 +424,7 @@ views.product = (slug) => {
         </ul>
 
         <div class="acc">
-          <details open><summary>Details</summary><div class="acc-body"><p>${esc(p.description)}</p><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
+          <details open><summary>Details</summary><div class="acc-body"><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
           <details><summary>Size &amp; fit</summary><div class="acc-body"><p>Available in S, M, L and XL. Between sizes, or want a closer or more relaxed fit? Write to us with your usual size and we'll recommend one.</p><p><button type="button" class="guide-btn" data-open-guide>Open the size guide</button></p></div></details>
           <details><summary>Material &amp; care</summary><div class="acc-body"><p>Winter knit. The full composition and care instructions are printed on each garment's label.</p><ul><li>Wash cool and gently, as knitwear prefers</li><li>Dry flat, away from direct heat</li><li>Fold rather than hang to keep the shape</li></ul></div></details>
           <details><summary>Delivery &amp; payment</summary><div class="acc-body"><p>We deliver across Egypt and you pay cash on delivery. Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p><p><a href="/shipping-returns" data-link class="link-u" style="border-bottom:1px solid">Delivery &amp; exchanges</a></p></div></details>
@@ -963,8 +970,7 @@ function updateNav() {
   if (hide) nav.classList.add('hide'); else if (y < lastY - 4 || y < 400) nav.classList.remove('hide');
   lastY = y;
 }
-let ticking = false;
-addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { updateNav(); ticking = false; }); } }, { passive: true });
+addEventListener('scroll', updateNav, { passive: true });
 
 // Scroll lock (counted so nested overlays behave)
 let locks = 0;
