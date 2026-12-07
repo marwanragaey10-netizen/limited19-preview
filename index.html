@@ -1,14 +1,141 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080808" />
-    <meta name="description" content="LIMITED 19 — Drop 01. Four pieces. One statement." />
-    <title>LIMITED 19 — DROP 01</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIMITED 19 — DROP 01 · Winter Knitwear</title>
+  <meta name="description" content="LIMITED 19 — DROP 01. A concept fashion e-commerce store for winter knitwear, designed and built by RI3O Studio." />
+  <meta name="theme-color" content="#0e0e0d" />
+  <link rel="canonical" href="/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LIMITED 19" />
+  <meta property="og:title" content="LIMITED 19 — DROP 01" />
+  <meta property="og:description" content="Four pieces. One statement. Winter knitwear in limited quantities." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1608234807905-4466023792f5?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ClothingStore","name":"LIMITED 19","description":"Independent womenswear label producing small, limited collections of winter knitwear.","areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Cash on delivery"}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Intro curtain: plays once per session, never blocks for more than ~1.4s -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-mark">LIMITED 19</span>
+      <span class="intro-line">You are not supposed to be here.</span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <nav class="nav-left" aria-label="Primary">
+      <a href="/shop" data-link>Shop</a>
+      <a href="/#drop-01" data-link>Drop 01</a>
+      <a href="/about" data-link>About</a>
+    </nav>
+    <a class="wordmark" href="/" data-link aria-label="LIMITED 19 — home">LIMITED<span>19</span></a>
+    <div class="nav-right">
+      <button class="nav-btn bag-btn" id="bagBtn" aria-label="Open bag" aria-controls="bag" aria-expanded="false">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="nav-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menu" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span><span class="menu-label">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen menu -->
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="menu-grid">
+      <nav class="menu-links" aria-label="Menu">
+        <a href="/shop" data-link><small>01</small>Shop all</a>
+        <a href="/#drop-01" data-link><small>02</small>Drop 01</a>
+        <a href="/about" data-link><small>03</small>About</a>
+        <a href="/shipping-returns" data-link><small>04</small>Shipping &amp; returns</a>
+        <a href="/contact" data-link><small>05</small>Contact</a>
+      </nav>
+      <div class="menu-side">
+        <div class="menu-products" id="menuProducts"></div>
+        <p class="menu-note">Cash on delivery across Egypt's 27 governorates.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bag drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="bag" id="bag" role="dialog" aria-modal="true" aria-labelledby="bagTitle" aria-hidden="true">
+    <div class="bag-head">
+      <h2 id="bagTitle">Your bag <span id="bagHeadCount"></span></h2>
+      <button class="icon-btn" id="bagClose" aria-label="Close bag">Close</button>
+    </div>
+    <div class="bag-body" id="bagBody"></div>
+    <div class="bag-foot" id="bagFoot"></div>
+  </aside>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark wordmark--lg" href="/" data-link aria-label="LIMITED 19 — home">LIMITED<span>19</span></a>
+        <p>Small collections. Carefully selected pieces. Never too much.</p>
+      </div>
+      <div class="newsletter">
+        <p class="label" style="color:rgba(243,240,235,.55)">Concept store — RI3O Studio</p>
+        <p class="newsletter-lead">LIMITED 19 is a demo storefront designed and built by RI3O Studio. Want a store like this for your brand?</p>
+        <a class="btn btn--light" href="#" target="_blank" rel="noopener" data-studio>Start a project <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h3>Shop</h3>
+        <ul id="footerProducts"></ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="/shipping-returns" data-link>Shipping &amp; returns</a></li>
+          <li><a href="/shipping-returns#sizing" data-link>Size guide</a></li>
+          <li><a href="/contact" data-link>Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Label</h3>
+        <ul>
+          <li><a href="/about" data-link>About LIMITED 19</a></li>
+          <li><a href="/privacy" data-link>Privacy policy</a></li>
+          <li><a href="/terms" data-link>Terms of sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="#" target="_blank" rel="noopener" data-studio>RI3O Studio</a></li>
+          <li><a class="ig-link" href="#" target="_blank" rel="noopener" data-ig>Instagram</a></li>
+          <li><a href="#" data-mail>Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="year">2026</span> LIMITED 19 — demo store.</span>
+      <a href="/access" data-link class="footer-secret">Private access</a>
+      <a href="#" target="_blank" rel="noopener" data-studio>Concept store · Design &amp; build by RI3O Studio</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem">LIMITED 19 needs JavaScript enabled to browse the collection.</p></noscript>
+  <script src="/app.js" defer></script>
+</body>
 </html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /order/
+Disallow: /access
+Sitemap: https://limited19-preview.vercel.app/sitemap.xml
