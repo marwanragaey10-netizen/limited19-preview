@@ -64,6 +64,20 @@ const PRODUCTS = [
       { id: PHOTO.form, fp: [0.5, 0.72, 2.1], label: 'Texture' },
       { id: PHOTO.form, fp: [0.36, 0.62, 1.6], label: 'Detail' },
     ],
+    // Colour-specific photography (local assets). Colours not listed here,
+    // such as Stone, use the default gallery above.
+    variants: {
+      BLACK: [
+        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '50% 18%', label: 'Front' },
+        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
+        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
+      ],
+      CHARCOAL: [
+        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '50% 18%', label: 'Front' },
+        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
+        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
+      ],
+    },
     short: 'A considered silhouette. Quiet texture.',
     description: 'A considered silhouette. Quiet texture. Designed to become part of your everyday uniform.',
     details: ['Considered silhouette', 'Quiet, textured knit', 'Designed for everyday wear'],
@@ -156,6 +170,22 @@ document.addEventListener('pointerover', e => {
   if (!c) return;
   c.querySelectorAll('img[data-src]').forEach(i => { i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); });
 }, { passive: true });
+// Product imagery per colour: a variant gallery when the piece has one, else the default.
+const galleryFor = (p, color) => (p.variants && p.variants[color]) || p.gallery;
+// One gallery shot: local variant asset (src) or Unsplash photo (id).
+function shotPic(s, { alt = '', sizes = '100vw', eager = false, cls = '', contain = false } = {}) {
+  if (!s.src) return pic(s.id, { alt, fp: s.fp, sizes, eager, cls, widths: contain ? [800, 1200, 1600, 2000] : undefined });
+  const style = contain ? '' : ` style="--pos:${s.pos || '50% 50%'};--zoom:${s.zoom || 1}"`;
+  return `<div class="frame ${cls}"><img class="local${contain ? ' contain' : ''}${s.zoom && !contain ? ' zoomed' : ''}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${style} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+}
+const galleryButtons = (p, G) => G.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${shotPic(s, { alt: `${p.name} — ${s.label.toLowerCase()}`, eager: i === 0, sizes: i === 0 ? '(max-width: 960px) 100vw, 58vw' : '(max-width: 960px) 100vw, 29vw' })}</button>`).join('');
+const galleryBars = G => G.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('');
+// Small thumbnail (bag, checkout) that matches the chosen colour.
+function thumb(p, color, { alt = '', sizes = '92px' } = {}) {
+  const v = p.variants && p.variants[color];
+  return v ? shotPic(v[0], { alt, sizes }) : pic(p.photo, { alt, sizes, widths: [200, 300, 400] });
+}
+
 // Art-directed hero: landscape crop for wide screens, portrait crop for phones.
 function heroPic(id, alt) {
   const desk = [1200, 1800, 2400].map(w => `${src(id, w, 0.6, [0.42, 0.38, 1])} ${w}w`).join(', ');
@@ -379,9 +409,9 @@ views.product = (slug) => {
     <section class="pdp">
       <div class="gallery-wrap">
         <div class="gallery" id="gallery" aria-label="${esc(p.name)} images">
-          ${p.gallery.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${pic(s.id, { alt: `${p.name} — ${s.label.toLowerCase()}`, fp: s.fp, eager: i === 0, sizes: i === 0 ? '(max-width: 960px) 100vw, 58vw' : '(max-width: 960px) 100vw, 29vw' })}</button>`).join('')}
+          ${galleryButtons(p, p.gallery)}
         </div>
-        <div class="gallery-nav" aria-hidden="true">${p.gallery.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('')}</div>
+        <div class="gallery-nav" aria-hidden="true">${galleryBars(p.gallery)}</div>
       </div>
 
       <div class="buy" id="buy">
@@ -393,7 +423,7 @@ views.product = (slug) => {
         <p class="desc">${esc(p.description)}</p>
 
         <div class="opt" id="optColor">
-          <div class="opt-head"><span class="label">Colour <b id="colorName">— select</b></span><span class="fine">Pictured: ${cap(p.pictured)}</span></div>
+          <div class="opt-head"><span class="label">Colour <b id="colorName">— select</b></span><span class="fine" id="pictured" aria-live="polite">Pictured: ${cap(p.pictured)}</span></div>
           <div class="swatches" role="radiogroup" aria-label="Colour">
             ${p.colors.map(c => `<button type="button" class="swatch" role="radio" aria-checked="false" data-color="${c}" aria-label="${cap(c)}" title="${cap(c)}"><i style="background:${COLORS[c]}"></i></button>`).join('')}
           </div>
@@ -459,6 +489,7 @@ function mountProduct(p) {
     $$('.swatch').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     $('#colorName').textContent = `— ${cap(sel.color)}`;
     optC.classList.remove('invalid'); sync();
+    showGallery(sel.color);
   }));
   $$('.size').forEach(b => b.addEventListener('click', () => {
     sel.size = b.dataset.size;
@@ -514,17 +545,37 @@ function mountProduct(p) {
   io.observe($('#addBtn'));
   cleanups.push(() => { io.disconnect(); document.body.classList.remove('has-mbar'); });
 
-  // Gallery: mobile swipe indicator + desktop lightbox
-  const gal = $('#gallery'), bars = $$('.gallery-nav span');
+  // Gallery: colour switching, mobile swipe indicator, desktop lightbox
+  const gal = $('#gallery');
+  let G = p.gallery;
+  // Preload the first image of each colour variant so switching is instant.
+  Object.values(p.variants || {}).forEach(v => { const im = new Image(); im.src = v[0].src; });
+  function showGallery(color) {
+    const next = galleryFor(p, color);
+    const hasOwn = !!(p.variants && p.variants[color]);
+    $('#pictured').textContent = `Pictured: ${cap(hasOwn ? color : p.pictured)}`;
+    if (next === G) return;
+    G = next;
+    gal.classList.add('swapping');
+    setTimeout(() => {
+      gal.innerHTML = galleryButtons(p, G);
+      $('.gallery-nav').innerHTML = galleryBars(G);
+      gal.scrollLeft = 0;
+      afterRender();
+      gal.classList.remove('swapping');
+    }, reduced ? 0 : 180);
+  }
   gal.addEventListener('scroll', () => {
     const i = Math.round(gal.scrollLeft / gal.clientWidth);
-    bars.forEach((b, j) => b.classList.toggle('on', j === i));
+    $$('.gallery-nav span').forEach((b, j) => b.classList.toggle('on', j === i));
   }, { passive: true });
 
-  const lb = $('#lightbox'); let cur = 0; let lastFocus;
+  // Move the viewer to <body> so the page's entrance animation can't trap it under the nav.
+  const lb = $('main #lightbox'); $$('body > #lightbox').forEach(x => x.remove()); document.body.appendChild(lb); let cur = 0; let lastFocus;
+  cleanups.push(() => { if (lb.classList.contains('open')) unlock(); lb.remove(); });
   const showLb = i => {
-    const G = p.gallery; cur = (i + G.length) % G.length;
-    $('#lbStage').innerHTML = `${pic(G[cur].id, { alt: `${p.name} — ${G[cur].label.toLowerCase()}`, fp: G[cur].fp, sizes: '80vh', widths: [800, 1200, 1600, 2000] })}
+    cur = (i + G.length) % G.length;
+    $('#lbStage').innerHTML = `${shotPic(G[cur], { alt: `${p.name} — ${G[cur].label.toLowerCase()}`, sizes: '80vh', contain: true })}
       <button class="lb-arrow lb-prev" type="button" aria-label="Previous image">←</button><button class="lb-arrow lb-next" type="button" aria-label="Next image">→</button>`;
     $('#lbCount').textContent = `${cur + 1} / ${G.length}`;
     $('.lb-prev', lb).onclick = () => showLb(cur - 1);
@@ -532,10 +583,11 @@ function mountProduct(p) {
     afterRender();
   };
   const closeLb = () => { lb.classList.remove('open'); unlock(); lastFocus && lastFocus.focus(); };
-  $$('button', gal).forEach(b => b.addEventListener('click', () => {
-    if (innerWidth <= 960) return; // swipe gallery on mobile
+  gal.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]');
+    if (!b || innerWidth <= 960) return; // swipe gallery on mobile
     lastFocus = b; showLb(Number(b.dataset.i)); lb.classList.add('open'); lock(); $('#lbClose').focus();
-  }));
+  });
   $('#lbClose').addEventListener('click', closeLb);
   const onKey = e => {
     if (!lb.classList.contains('open')) return;
@@ -676,7 +728,7 @@ function mountCheckout() {
   const draw = () => {
     const sub = bagSubtotal();
     $('#coDetail').innerHTML = `
-      ${bag.map(l => { const p = bySlug[l.slug]; return `<div class="co-line"><div class="frame"><span class="q">${l.qty}</span><img src="${src(p.photo, 200)}" alt="" class="is-loaded"></div><div><h3>${esc(p.name)}</h3><small>${cap(l.color)} · ${l.size}</small></div><span class="price">${money(p.price * l.qty)}</span></div>`; }).join('')}
+      ${bag.map(l => { const p = bySlug[l.slug]; return `<div class="co-line"><div class="frame"><span class="q">${l.qty}</span><img src="${(p.variants && p.variants[l.color]) ? p.variants[l.color][0].src : src(p.photo, 200)}" alt="" class="is-loaded${(p.variants && p.variants[l.color]) ? ' local' : ''}" style="--pos:50% 18%"></div><div><h3>${esc(p.name)}</h3><small>${cap(l.color)} · ${l.size}</small></div><span class="price">${money(p.price * l.qty)}</span></div>`; }).join('')}
       <div class="co-sums">
         <div class="sum-row"><span>Subtotal</span><strong>${money(sub)}</strong></div>
         <div class="sum-row"><span>Delivery${form.gov.value ? ` — ${esc(form.gov.value)}` : ''}</span><span>Confirmed by phone</span></div>
@@ -1047,7 +1099,7 @@ function renderBag() {
   $('#bagBody').innerHTML = `
     ${bag.map(l => { const p = bySlug[l.slug]; return `
     <div class="line">
-      <a href="/product/${p.slug}" data-link>${pic(p.photo, { alt: p.name, sizes: '92px', widths: [200, 300, 400] })}</a>
+      <a href="/product/${p.slug}" data-link>${thumb(p, l.color, { alt: `${p.name} in ${cap(l.color)}` })}</a>
       <div class="line-info">
         <div class="line-top"><h3><a href="/product/${p.slug}" data-link>${esc(p.name)}</a></h3><span class="price">${money(p.price * l.qty)}</span></div>
         <span class="line-var">${cap(l.color)} · Size ${l.size} · ${money(p.price)} each</span>

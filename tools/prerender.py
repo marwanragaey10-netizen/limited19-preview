@@ -46,7 +46,7 @@ async def main():
               d.classList.remove('js');
               d.querySelectorAll('.is-loaded,.in').forEach(e => e.classList.remove('is-loaded', 'in'));
               d.querySelector('body').removeAttribute('data-view');
-              d.querySelector('#bagBody').innerHTML = ''; d.querySelector('#bagFoot').innerHTML = '';
+              d.querySelectorAll('body > #lightbox, body > #guide').forEach(e => e.remove()); d.querySelector('#bagBody').innerHTML = ''; d.querySelector('#bagFoot').innerHTML = '';
               if (location.pathname === '/__404') d.querySelector('link[rel=canonical]')?.remove();
               return '<!doctype html>\\n' + d.outerHTML;
             }""")

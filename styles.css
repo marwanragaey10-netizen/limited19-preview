@@ -512,7 +512,8 @@ main.leaving .page { opacity: 0; transition: opacity .22s var(--ease); }
 .lightbox.open { opacity: 1; visibility: visible; transition: opacity .4s; }
 .lb-head { display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); }
 .lb-stage { position: relative; overflow: hidden; display: grid; place-items: center; }
-.lb-stage .frame { width: min(100%, 80vh); height: 100%; }
+.lb-stage .frame { position: relative; width: min(100%, 80vh); height: 100%; background: none; }
+.lb-stage .frame img { position: absolute; inset: 0; }
 .lb-stage img { object-fit: contain; }
 .lb-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 1px solid var(--line); background: var(--paper); font-size: 18px; }
 .lb-prev { left: var(--pad); } .lb-next { right: var(--pad); }
@@ -765,3 +766,10 @@ body.has-mbar .toast { bottom: 92px; }
 .size-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .size-row span { display: grid; place-items: center; min-height: 52px; border: 1px solid var(--line); font: 500 13px/1 var(--sans); letter-spacing: .08em; }
 .modal-card .btn { justify-self: start; }
+
+/* Colour-variant photography (local assets) */
+.frame img.local { object-position: var(--pos, 50% 50%); }
+.frame img.local.zoomed { transform: scale(var(--zoom, 1)); transform-origin: var(--pos, 50% 50%); }
+.frame img.local.contain { object-fit: contain; }
+.gallery { transition: opacity .18s var(--ease); }
+.gallery.swapping { opacity: 0; }

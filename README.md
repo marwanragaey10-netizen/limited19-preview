@@ -23,6 +23,13 @@ pip install playwright && python3 tools/prerender.py   # CHROME_PATH=/path/to/ch
 Each route is rendered to real HTML (content, per-page title/description/canonical, product JSON-LD) so search engines,
 link previews and visitors without JavaScript see the brand and products. The app takes over after load.
 
+## Colour-variant photography
+`PRODUCTS[].variants` maps a colour to its own gallery; colours without an entry use the default `gallery`.
+Selecting a colour swaps the main image and thumbnails (desktop grid, mobile swipe gallery, viewer), and the bag and
+checkout thumbnails follow the chosen colour.
+- The Form Knit: Black → `assets/products/the-form-knit/black.webp`, Charcoal → `charcoal.webp`, Stone → default photography.
+- Originals (PNG, not deployed) are kept in `src/originals/`. Each shot sets `pos` (object-position) and optional `zoom`.
+
 ## Verified product information (from the original site)
 Names, codes, prices (LE 750 / 890 / 820 / 950), descriptions, sizes S–XL, each piece's colour and the Stone / Black /
 Charcoal palette the original store offered.
