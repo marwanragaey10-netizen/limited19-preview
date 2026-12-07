@@ -20,7 +20,17 @@ def out_path(route):
     if route == '/__404': return '404.html'
     return route.strip('/') + '.html'
 
+def stamp_assets():
+    """Version the CSS/JS URLs in src/shell.html so browsers never mix old and new files."""
+    import hashlib
+    h = hashlib.sha1(open(os.path.join(ROOT, 'styles.css'), 'rb').read() + open(os.path.join(ROOT, 'app.js'), 'rb').read()).hexdigest()[:8]
+    path = os.path.join(ROOT, 'src', 'shell.html'); s = open(path).read()
+    s = re.sub(r'/styles\.css(\?v=\w+)?"', f'/styles.css?v={h}"', s)
+    s = re.sub(r'/app\.js(\?v=\w+)?"', f'/app.js?v={h}"', s)
+    open(path, 'w').write(s)
+
 async def main():
+    stamp_assets()
     async with async_playwright() as pw:
         kw = {'executable_path': CHROME} if CHROME else {}
         b = await pw.chromium.launch(args=['--no-sandbox'], **kw)
