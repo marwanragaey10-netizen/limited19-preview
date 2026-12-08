@@ -178,7 +178,7 @@ function shotPic(s, { alt = '', sizes = '100vw', eager = false, cls = '', contai
   const style = contain ? '' : ` style="--pos:${s.pos || '50% 50%'};--zoom:${s.zoom || 1}"`;
   return `<div class="frame ${cls}"><img class="local${contain ? ' contain' : ''}${s.zoom && !contain ? ' zoomed' : ''}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${style} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
-const galleryButtons = (p, G) => G.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${shotPic(s, { alt: `${p.name} — ${s.label.toLowerCase()}`, eager: i === 0, sizes: i === 0 ? '(max-width: 960px) 100vw, 58vw' : '(max-width: 960px) 100vw, 29vw' })}</button>`).join('');
+const galleryButtons = (p, G) => G.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${shotPic(s, { alt: `${p.name} — ${s.label.toLowerCase()}`, eager: i === 0, sizes: i === 0 ? '(max-width: 699px) 100vw, (max-width: 1023px) 72vw, min(55vw, 820px)' : '(max-width: 699px) 100vw, (max-width: 1023px) 72vw, min(27vw, 410px)' })}</button>`).join('');
 const galleryBars = G => G.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('');
 // Small thumbnail (bag, checkout) that matches the chosen colour.
 function thumb(p, color, { alt = '', sizes = '92px' } = {}) {
@@ -225,7 +225,7 @@ function setQty(key, qty) {
 /* --------------------------------------------------------------------------
    5. VIEWS
    -------------------------------------------------------------------------- */
-function card(p, i, { sizes = '(max-width: 860px) 50vw, 45vw' } = {}) {
+function card(p, i, { sizes = '(max-width: 1099px) 50vw, min(24vw, 340px)' } = {}) {
   return `
   <article class="card rv ${i % 2 ? 'd1' : ''}">
     <a class="card-media" href="/product/${p.slug}" data-link aria-label="${esc(p.name)} — ${money(p.price)}">
@@ -285,14 +285,14 @@ views.home = () => ({
       <h2 id="dropTitle" class="display rv">Drop <em>01</em></h2>
       <p class="rv d1">Four pieces. One statement. Sizes S to XL, cash on delivery across Egypt.</p>
     </div>
-    <div class="grid">${PRODUCTS.map((p, i) => card(p, i, { sizes: i === 0 || i === 3 ? '(max-width: 860px) 50vw, 58vw' : '(max-width: 860px) 50vw, 42vw' })).join('')}</div>
+    <div class="grid">${PRODUCTS.map((p, i) => card(p, i, { sizes: i === 0 || i === 3 ? '(max-width: 1023px) 50vw, min(40vw, 580px)' : '(max-width: 1023px) 50vw, min(32vw, 460px)' })).join('')}</div>
   </section>
 
   <section class="editorial" aria-labelledby="edTitle">
     <div class="ed-grid">
-      <div class="ed-big rv-img">${pic(PHOTO.structure2, { alt: 'The Structure Knit, worn seated — Drop 01 campaign', sizes: '(max-width: 860px) 100vw, 58vw' })}</div>
+      <div class="ed-big rv-img">${pic(PHOTO.structure2, { alt: 'The Structure Knit, worn seated — Drop 01 campaign', sizes: '(max-width: 1023px) 100vw, min(40vw, 580px)' })}</div>
       <div class="ed-copy">
-        <span class="label rv" style="color:rgba(243,240,235,.6)">The campaign — Winter 2026</span>
+        <span class="label rv">The campaign — Winter 2026</span>
         <h2 id="edTitle" class="display rv d1">Not made for <em>everyone.</em></h2>
         <p class="rv d2">LIMITED 19 was built around a simple idea: clothing doesn't need to be loud to be remembered. Drop 01 is four pieces, four ideas — one first statement.</p>
         <p class="rv d2">The shape. The weight. The texture. The way something sits on the body. That's where the work goes.</p>
@@ -301,16 +301,16 @@ views.home = () => ({
       <div class="ed-small rv-img">${pic(PHOTO.sleeve, { alt: 'Close detail of a grey knit sleeve', sizes: '25vw', ratio: 1.33 })}</div>
       <p class="ed-quote rv">“Four pieces. One drop. Nothing extra.”</p>
       <div class="ed-row">
-        <div class="rv-img">${pic(PHOTO.texture, { alt: 'Open-knit texture, held close', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1.33, cls: 'f1' })}<p class="ed-cap label">Texture, up close</p></div>
-        <div class="rv-img d1">${pic(PHOTO.field, { alt: 'A woman in a dark knit in an open field', sizes: '(max-width: 860px) 100vw, 42vw', ratio: 0.69, cls: 'f2' })}<p class="ed-cap label">Winter 2026</p></div>
-        <div class="rv-img d2">${pic(PHOTO.stack, { alt: 'Folded knits in neutral tones', sizes: '(max-width: 860px) 50vw, 25vw', ratio: 1, cls: 'f3' })}<p class="ed-cap label">The edit</p></div>
+        <div class="rv-img">${pic(PHOTO.texture, { alt: 'Open-knit texture, held close', sizes: '(max-width: 699px) 50vw, min(24vw, 340px)', ratio: 1.33, cls: 'f1' })}<p class="ed-cap label">Texture, up close</p></div>
+        <div class="rv-img d1">${pic(PHOTO.field, { alt: 'A woman in a dark knit in an open field', sizes: '(max-width: 699px) 100vw, min(40vw, 580px)', ratio: 0.69, cls: 'f2' })}<p class="ed-cap label">Winter 2026</p></div>
+        <div class="rv-img d2">${pic(PHOTO.stack, { alt: 'Folded knits in neutral tones', sizes: '(max-width: 699px) 50vw, min(24vw, 340px)', ratio: 1, cls: 'f3' })}<p class="ed-cap label">The edit</p></div>
       </div>
     </div>
   </section>
 
   <section class="pillars" aria-labelledby="pillarsTitle">
-    <div class="sec-head" style="border:0">
-      <h2 id="pillarsTitle" class="display rv" style="font-size:clamp(40px,5vw,76px)">The <em>details</em></h2>
+    <div class="sec-head sec-head--plain">
+      <h2 id="pillarsTitle" class="display rv">The <em>details</em></h2>
       <p class="rv d1">What every LIMITED 19 piece is built on.</p>
     </div>
     <div class="pillars-grid">
@@ -332,12 +332,12 @@ views.home = () => ({
 
   <section class="insta" aria-labelledby="igTitle">
     <div class="sec-head">
-      <h2 id="igTitle" class="display rv" style="font-size:clamp(40px,5vw,76px)">As <em>worn</em></h2>
+      <h2 id="igTitle" class="display rv">As <em>worn</em></h2>
       <p class="rv d1">Drop 01, Winter 2026. Shape, weight and texture, up close.</p>
     </div>
     <div class="insta-grid">
       ${[[PHOTO.cream], [PHOTO.structure, [0.5, 0.8, 2]], [PHOTO.hanger], [PHOTO.soft], [PHOTO.texture], [PHOTO.everyday, [0.5, 0.5, 1.6]]]
-        .map(([id, fp], i) => `<div class="tile rv ${['', 'd1', 'd2'][i % 3]}">${pic(id, { alt: '', ratio: 1, fp, sizes: '(max-width: 860px) 33vw, 16vw', widths: [300, 500, 700] })}</div>`).join('')}
+        .map(([id, fp], i) => `<div class="tile rv ${['', 'd1', 'd2'][i % 3]}">${pic(id, { alt: '', ratio: 1, fp, sizes: '(max-width: 1023px) 33vw, min(16vw, 240px)', widths: [300, 500, 700] })}</div>`).join('')}
     </div>
   </section>`,
   mount: mountHome,
@@ -361,7 +361,7 @@ views.shop = () => ({
       <button class="chip" data-tone="light" aria-pressed="false">Light tones</button>
       <button class="chip" data-tone="dark" aria-pressed="false">Dark tones</button>
     </div>
-    <label class="select-wrap"><span class="label" style="margin-right:10px;color:var(--grey)">Sort</span>
+    <label class="select-wrap"><span class="label muted">Sort</span>
       <select id="sort" aria-label="Sort products">
         <option value="featured">Featured</option>
         <option value="asc">Price, low to high</option>
@@ -457,14 +457,14 @@ views.product = (slug) => {
           <details open><summary>Details</summary><div class="acc-body"><ul>${p.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
           <details><summary>Size &amp; fit</summary><div class="acc-body"><p>Available in S, M, L and XL. Between sizes, or want a closer or more relaxed fit? Write to us with your usual size and we'll recommend one.</p><p><button type="button" class="guide-btn" data-open-guide>Open the size guide</button></p></div></details>
           <details><summary>Material &amp; care</summary><div class="acc-body"><p>Winter knit. The full composition and care instructions are printed on each garment's label.</p><ul><li>Wash cool and gently, as knitwear prefers</li><li>Dry flat, away from direct heat</li><li>Fold rather than hang to keep the shape</li></ul></div></details>
-          <details><summary>Delivery &amp; payment</summary><div class="acc-body"><p>We deliver across Egypt and you pay cash on delivery. Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p><p><a href="/shipping-returns" data-link class="link-u" style="border-bottom:1px solid">Delivery &amp; exchanges</a></p></div></details>
+          <details><summary>Delivery &amp; payment</summary><div class="acc-body"><p>We deliver across Egypt and you pay cash on delivery. Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p><p><a href="/shipping-returns" data-link class="link-u u-underline">Delivery &amp; exchanges</a></p></div></details>
         </div>
       </div>
     </section>
 
     <section class="related" aria-labelledby="relTitle">
-      <div class="sec-head"><h2 id="relTitle" class="display" style="font-size:clamp(40px,5vw,72px)">Complete <em>the drop</em></h2><a class="text-link" href="/shop" data-link>View all ${arrow}</a></div>
-      <div class="related-grid">${others.map((x, i) => card(x, i, { sizes: '(max-width: 960px) 50vw, 32vw' })).join('')}</div>
+      <div class="sec-head"><h2 id="relTitle" class="display">Complete <em>the drop</em></h2><a class="text-link" href="/shop" data-link>View all ${arrow}</a></div>
+      <div class="related-grid">${others.map((x, i) => card(x, i, { sizes: '(max-width: 1023px) 50vw, min(32vw, 460px)' })).join('')}</div>
     </section>
 
     <div class="mbar" id="mbar" aria-hidden="true">
@@ -538,7 +538,7 @@ function mountProduct(p) {
   // Mobile sticky bar: show when the main add button is out of view
   const mbar = $('#mbar');
   const io = new IntersectionObserver(([e]) => {
-    const show = !e.isIntersecting && e.boundingClientRect.top < 0 && innerWidth <= 960;
+    const show = !e.isIntersecting && e.boundingClientRect.top < 0 && innerWidth <= 1023;
     mbar.classList.toggle('show', show); document.body.classList.toggle('has-mbar', show);
     $('#mbarBtn').tabIndex = show ? 0 : -1; mbar.setAttribute('aria-hidden', String(!show));
   });
@@ -585,7 +585,7 @@ function mountProduct(p) {
   const closeLb = () => { lb.classList.remove('open'); unlock(); lastFocus && lastFocus.focus(); };
   gal.addEventListener('click', e => {
     const b = e.target.closest('button[data-i]');
-    if (!b || innerWidth <= 960) return; // swipe gallery on mobile
+    if (!b || innerWidth <= 1023) return; // swipe gallery on mobile
     lastFocus = b; showLb(Number(b.dataset.i)); lb.classList.add('open'); lock(); $('#lbClose').focus();
   });
   $('#lbClose').addEventListener('click', closeLb);
@@ -643,11 +643,11 @@ views.about = () => ({
       ['The future', 'This is<br><em>only 01.</em>', 'Drop 01 is the beginning. Four pieces. Four ideas. One first statement. There will be more — but never too much.', PHOTO.stack],
     ].map(([k, h, t, id], i) => `
       <article class="chapter">
-        <div class="chapter-media rv-img">${pic(id, { alt: '', sizes: '(max-width: 860px) 100vw, 50vw' })}</div>
+        <div class="chapter-media rv-img">${pic(id, { alt: '', sizes: '(max-width: 699px) 100vw, min(48vw, 700px)' })}</div>
         <div class="chapter-copy"><span class="label muted rv">0${i + 1} — ${k}</span><h2 class="display rv d1">${h}</h2><p class="rv d2">${t}</p></div>
       </article>`).join('')}
   </section>
-  <section class="closing" style="min-height:70vh">
+  <section class="closing closing--short">
     ${pic(PHOTO.hero, { alt: '', ratio: 0.7, widths: [640, 1000, 1600, 2200], sizes: '100vw' })}
     <div class="closing-inner"><h2 class="display rv">Four pieces.<br><em>One drop.</em></h2><a class="btn btn--light rv d1" href="/shop" data-link>Shop the collection ${arrow}</a></div>
   </section>`,
@@ -657,7 +657,7 @@ views.about = () => ({
 views.checkout = () => {
   if (!bag.length) return {
     title: 'Checkout — LIMITED 19', description: 'Checkout',
-    html: `<section class="nf"><div><span class="label muted">Checkout</span><h1 class="display" style="font-size:clamp(50px,8vw,110px)">Your bag<br>is <em>empty.</em></h1><a class="btn" href="/shop" data-link>Shop Drop 01 ${arrow}</a></div></section>`,
+    html: `<section class="nf"><div><span class="label muted">Checkout</span><h1 class="display nf-sm">Your bag<br>is <em>empty.</em></h1><a class="btn" href="/shop" data-link>Shop Drop 01 ${arrow}</a></div></section>`,
   };
   const preview = !CONFIG.orderEndpoint;
   return {
@@ -667,7 +667,7 @@ views.checkout = () => {
     html: `
     <section class="checkout">
       <div class="co-main">
-        <div style="display:grid;gap:14px">
+        <div class="co-head">
           <div class="steps label"><a href="#" data-open-bag>Bag</a><span>/</span><span aria-current="step">Details &amp; delivery</span><span>/</span><span>Confirmation</span></div>
           <h1>Checkout</h1>
         </div>
@@ -681,7 +681,7 @@ views.checkout = () => {
               ${field('email', 'Email', { type: 'email', auto: 'email', optional: true, msg: 'Enter a valid email address.' })}
             </div>
           </fieldset>
-          <fieldset style="margin-top:34px">
+          <fieldset>
             <legend>Delivery address</legend>
             <div class="fields">
               <div class="field full" id="f-gov"><label for="gov">Governorate</label>
@@ -694,7 +694,7 @@ views.checkout = () => {
               <div class="field full"><label for="notes">Delivery notes <span class="opt-t">(optional)</span></label><textarea id="notes" name="notes" placeholder="Best time to call, gate code…"></textarea></div>
             </div>
           </fieldset>
-          <fieldset style="margin-top:34px">
+          <fieldset>
             <legend>Payment</legend>
             <div class="pay-opts">
               <label class="pay"><input type="radio" name="pay" value="cod" checked><span><strong>Cash on delivery</strong><small>Pay in cash when your order arrives.</small></span></label>
@@ -702,9 +702,9 @@ views.checkout = () => {
             </div>
             <p class="fine">Every order is confirmed by phone before dispatch, including the delivery fee for your area.</p>
           </fieldset>
-          <div style="margin-top:34px;display:grid;gap:14px">
+          <div class="co-submit">
             <button class="btn btn--block" type="submit" id="placeBtn">${preview ? 'Review order (preview)' : 'Place order'} — <span id="placeTotal"></span></button>
-            <p class="fine">By placing your order you agree to our <a href="/terms" data-link style="border-bottom:1px solid">terms of sale</a> and <a href="/privacy" data-link style="border-bottom:1px solid">privacy policy</a>.</p>
+            <p class="fine">By placing your order you agree to our <a href="/terms" data-link class="u-underline">terms of sale</a> and <a href="/privacy" data-link class="u-underline">privacy policy</a>.</p>
           </div>
         </form>
       </div>
@@ -815,12 +815,12 @@ views.confirmation = () => {
           ? `<p>Thank you, ${esc(o.customer.name.split(' ')[0])}. Online ordering for LIMITED 19 opens soon — <b>this was a preview, so no order was placed and nothing will be delivered or charged.</b></p><p>Your bag has been cleared. Here's what your order would look like:</p>`
           : `<p>We've received your order. Our team will call ${esc(o.customer.phone)} to confirm the details before it ships. You'll pay the courier in cash on delivery.</p>`}
         ${o.preview ? '' : `<p>Reference <b>${esc(o.ref)}</b></p>`}
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/shop" data-link>Continue shopping ${arrow}</a><a class="btn btn--ghost" href="/shipping-returns" data-link>Delivery info</a></div>
+        <div class="btn-row"><a class="btn" href="/shop" data-link>Continue shopping ${arrow}</a><a class="btn btn--ghost" href="/shipping-returns" data-link>Delivery info</a></div>
       </div>
       <div class="confirm-box">
         <span class="label">Summary</span>
         ${o.items.map(i => `<div class="sum-row"><span>${esc(i.name)} — ${cap(i.color)}, ${i.size} × ${i.qty}</span><strong>${money(i.unitPrice * i.qty)}</strong></div>`).join('')}
-        <dl class="kv" style="border-top:1px solid var(--line);padding-top:16px">
+        <dl class="kv">
           <dt>Subtotal</dt><dd>${money(o.subtotal)}</dd>
           <dt>Delivery</dt><dd>Confirmed by phone</dd>
           <dt><b>Total before delivery</b></dt><dd><b>${money(o.total)}</b></dd>
@@ -876,7 +876,7 @@ views.contact = () => ({
   <section class="prose-page">
     <div class="prose-nav"><span class="label muted">Customer care</span><h1 class="display">Write <em>to us</em></h1></div>
     <div class="prose">
-      <section><p style="font:300 clamp(26px,3vw,38px)/1.2 var(--serif);color:var(--ink)">Questions about sizing, an order or delivery? Send us a note — include your usual size if it's about fit.</p></section>
+      <section><p class="lead">Questions about sizing, an order or delivery? Send us a note — include your usual size if it's about fit.</p></section>
       <div class="contact-grid">
         <div><span class="label muted">Sizing advice</span><span>Tell us your usual size and height and which piece you're considering.</span></div>
         <div><span class="label muted">Orders &amp; delivery</span><span>Cash on delivery across Egypt. Every order is confirmed by phone.</span></div>
@@ -891,7 +891,7 @@ views.access = () => ({
   title: 'Private access — LIMITED 19', description: 'You weren’t supposed to find this.', dark: true, noindex: true,
   html: `
   <section class="access"><div class="access-inner" id="accessInner">
-    <span class="label" style="color:rgba(243,240,235,.6)">You weren't supposed to find this</span>
+    <span class="label">You weren't supposed to find this</span>
     <h1 class="display">Access<br><em>required.</em></h1>
     <form id="accessForm" autocomplete="off"><input id="code" aria-label="Access code" placeholder="Code" maxlength="20"><button type="submit">Enter →</button></form>
     <p class="msg" id="accessMsg" role="status"></p>
@@ -900,7 +900,7 @@ views.access = () => ({
     $('#accessForm').addEventListener('submit', e => {
       e.preventDefault();
       if ($('#code').value.trim().toUpperCase() === 'LIMITED19') {
-        $('#accessInner').innerHTML = `<span class="label" style="color:rgba(243,240,235,.6)">Access granted</span><h1 class="display">You found<br><em>the other side.</em></h1><p style="color:rgba(243,240,235,.7);max-width:40ch">This space was never meant to be public. Drop 01 is yours before anyone else's.</p><a class="btn btn--light" href="/shop" data-link>Enter Drop 01 ${arrow}</a>`;
+        $('#accessInner').innerHTML = `<span class="label">Access granted</span><h1 class="display">You found<br><em>the other side.</em></h1><p>This space was never meant to be public. Drop 01 is yours before anyone else's.</p><a class="btn btn--light" href="/shop" data-link>Enter Drop 01 ${arrow}</a>`;
       } else { $('#accessMsg').textContent = 'Wrong code.'; }
     });
   },
