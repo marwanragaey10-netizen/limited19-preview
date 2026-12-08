@@ -10,6 +10,13 @@ Static storefront for LIMITED 19 (designed & developed by RI3O Studio). Plain HT
 - `tools/serve.js` — local dev server · `tools/prerender.py` — static page generator.
 - `vercel.json` — static hosting, clean URLs (`/shop` → `shop.html`), `404.html` for unknown paths.
 
+## Design system
+All sizing comes from the tokens at the top of `styles.css` (section 0):
+container `--page-max` 1440px with `--gutter` side margins (`--pad` aligns every band to it), section rhythm
+`--section` / `--section-sm`, type scale `--fs-display … --fs-label` (clamp), `--control-h` 52px (50px mobile),
+`--input-h`, `--swatch`, `--border`, `--gap`, and aspect ratios `--ar-card` 4:5, `--ar-portrait` 3:4,
+`--ar-gallery`, `--ar-square`, `--ar-wide`. Breakpoints: desktop ≥1024, tablet 700–1023, mobile ≤699.
+
 ## Develop
 ```
 node tools/serve.js 4173        # http://localhost:4173
