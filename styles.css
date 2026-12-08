@@ -771,3 +771,11 @@ body.has-mbar .toast { bottom: 92px; }
   .card-meta { flex-wrap: wrap; row-gap: 0; }
   .shown-chip { left: var(--space-2); }
 }
+
+/* Contact inquiry form */
+.inquiry { display: grid; gap: var(--space-3); max-width: 560px; padding-top: var(--space-5); border-top: var(--border) solid var(--line); }
+.inquiry h2 { font: 400 clamp(26px, 2.4vw, 32px)/1.1 var(--serif); }
+.inquiry .btn { justify-self: start; }
+.inquiry-status { min-height: 1.4em; font-size: var(--fs-small); color: var(--charcoal); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 699px) { .inquiry .btn { justify-self: stretch; } }

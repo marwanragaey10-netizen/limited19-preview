@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Inter+Tight:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=97f15ba2">
+  <link rel="stylesheet" href="/styles.css?v=621ea268">
 
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ClothingStore","name":"LIMITED 19","description":"Independent womenswear label producing small, limited collections of winter knitwear.","url":"https://limited19-preview.vercel.app/","areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Cash on delivery"}
@@ -83,7 +83,14 @@
         <div><span class="label muted">Sizing advice</span><span>Tell us your usual size and height and which piece you're considering.</span></div>
         <div><span class="label muted">Orders &amp; delivery</span><span>Cash on delivery across Egypt. Every order is confirmed by phone.</span></div>
       </div>
-      <section><a class="btn" href="mailto:ri3ostudio19@gmail.com?subject=LIMITED%2019%20%E2%80%94%20customer%20care" data-mail="">Email customer care <span class="arr" aria-hidden="true">→</span></a></section>
+      <form class="inquiry" id="inquiry" novalidate="">
+        <h2>Send an inquiry</h2>
+        <div class="field" id="f-iqEmail"><label for="iqEmail">Your email</label><input id="iqEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required=""><span class="msg">Please enter a valid email address.</span></div>
+        <div class="field" id="f-iqMsg"><label for="iqMsg">Leave us a message</label><textarea id="iqMsg" name="message" rows="5" placeholder="Your question about sizing, an order or delivery" required=""></textarea><span class="msg">Please write a short message.</span></div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="iqBtn">Submit <span class="arr" aria-hidden="true">→</span></button>
+        <p class="inquiry-status" id="iqStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section></div></main>
 
@@ -139,7 +146,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <noscript><p style="padding:2rem">LIMITED 19 needs JavaScript enabled to browse the collection.</p></noscript>
-  <script src="/app.js?v=97f15ba2" defer=""></script>
+  <script src="/app.js?v=621ea268" defer=""></script>
 
 
 </body></html>

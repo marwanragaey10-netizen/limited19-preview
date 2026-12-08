@@ -42,7 +42,7 @@ as `?color=charcoal`, is saved with the bag line, and each colour is a separate 
 | The Form Knit | Stone, Black, Charcoal | all three |
 | The Structure Knit | Charcoal, Stone, Black | all three |
 | The Everyday Layer | Black, Stone, Charcoal | all three |
-| The Soft Form | Oat, Stone, Black, Charcoal | Oat, Black, Charcoal — **Stone still missing** |
+| The Soft Form | Oat, Black, Charcoal | all three |
 
 Variant files live in `assets/products/<slug>/` (e.g. `structure-knit-stone.webp`). The Stone/Charcoal/Black variants for
 Structure, Everyday and Soft were cut from the supplied lookbook images (originals in `src/originals/`); most are ~400–500px
@@ -61,6 +61,7 @@ Charcoal palette the original store offered.
 - **Materials / composition** and **garment measurements** — currently "on the care label" and "write to us".
 - **Delivery fees and timings** — copy says the fee is confirmed by phone.
 - **Exchange policy** — copy is availability-based with no fixed window.
+- **Contact inquiry form** — set `CONFIG.web3formsKey` (free key from web3forms.com) so messages are emailed to you directly; until then Submit opens the visitor's email app addressed to `CONFIG.email`.
 - **Customer-care email** — `CONFIG.email`. **Instagram** — `CONFIG.instagramHandle` (hidden while empty).
 - **Orders** — `CONFIG.orderEndpoint` is null, so checkout runs as a labelled preview. Point it at an endpoint
   (serverless function, Shopify draft-order proxy, form backend) to take real cash-on-delivery orders.

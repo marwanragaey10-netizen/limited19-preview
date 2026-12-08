@@ -21,6 +21,10 @@ const CONFIG = {
   // cash-on-delivery orders. While null, checkout runs as a clearly-labelled
   // preview: nothing is transmitted and no payment is taken.
   orderEndpoint: null,
+  // Contact form delivery. Paste a Web3Forms access key (web3forms.com) to have
+  // messages emailed to you directly. While empty, the form opens the visitor's
+  // email app with the message ready to send to CONFIG.email.
+  web3formsKey: '',
   // Card payment must run through a hosted gateway page (Paymob, Kashier,
   // Fawry…). The option is hidden until this is true.
   cardPaymentsLive: false,
@@ -136,7 +140,7 @@ const PRODUCTS = [
   },
   {
     slug: 'the-soft-form', code: 'L19 / 004', name: 'The Soft Form', price: 950,
-    colors: ['OAT', 'STONE', 'BLACK', 'CHARCOAL'], pictured: 'OAT', tone: 'light', photo: PHOTO.soft,
+    colors: ['OAT', 'BLACK', 'CHARCOAL'], pictured: 'OAT', tone: 'light', photo: PHOTO.soft,
     images: {
       OAT: [
         { id: PHOTO.soft, label: 'Front' },
@@ -244,7 +248,7 @@ const arrow = '<span class="arr" aria-hidden="true">→</span>';
    4. BAG STATE
    -------------------------------------------------------------------------- */
 const BAG_KEY = 'l19_bag_v1';
-let bag = store.get(BAG_KEY, []).filter(l => bySlug[l.slug] && SIZES.includes(l.size));
+let bag = store.get(BAG_KEY, []).filter(l => bySlug[l.slug] && SIZES.includes(l.size) && bySlug[l.slug].colors.includes(l.color));
 
 const bagCount = () => bag.reduce((s, l) => s + l.qty, 0);
 const bagSubtotal = () => bag.reduce((s, l) => s + bySlug[l.slug].price * l.qty, 0);
@@ -955,10 +959,55 @@ views.contact = () => ({
         <div><span class="label muted">Sizing advice</span><span>Tell us your usual size and height and which piece you're considering.</span></div>
         <div><span class="label muted">Orders &amp; delivery</span><span>Cash on delivery across Egypt. Every order is confirmed by phone.</span></div>
       </div>
-      <section><a class="btn" href="#" data-mail>Email customer care ${arrow}</a></section>
+      <form class="inquiry" id="inquiry" novalidate>
+        <h2>Send an inquiry</h2>
+        <div class="field" id="f-iqEmail"><label for="iqEmail">Your email</label><input id="iqEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><span class="msg">Please enter a valid email address.</span></div>
+        <div class="field" id="f-iqMsg"><label for="iqMsg">Leave us a message</label><textarea id="iqMsg" name="message" rows="5" placeholder="Your question about sizing, an order or delivery" required></textarea><span class="msg">Please write a short message.</span></div>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit" id="iqBtn">Submit ${arrow}</button>
+        <p class="inquiry-status" id="iqStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>`,
+  mount: mountInquiry,
 });
+
+function mountInquiry() {
+  const f = $('#inquiry'); if (!f) return;
+  const rules = {
+    iqEmail: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    iqMsg: v => v.trim().length >= 5,
+  };
+  const check = id => { const ok = rules[id]($('#' + id).value); $('#f-' + id).classList.toggle('err', !ok); $('#' + id).setAttribute('aria-invalid', String(!ok)); return ok; };
+  Object.keys(rules).forEach(id => $('#' + id).addEventListener('input', () => { if ($('#f-' + id).classList.contains('err')) check(id); }));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = Object.keys(rules).filter(id => !check(id));
+    if (bad.length) { $('#' + bad[0]).focus(); return; }
+    if (f.botcheck.checked) return; // spam trap
+    const email = $('#iqEmail').value.trim(), message = $('#iqMsg').value.trim();
+    const status = $('#iqStatus'), btn = $('#iqBtn');
+    if (CONFIG.web3formsKey) {
+      btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = '';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: 'LIMITED 19 — new inquiry', from_name: 'LIMITED 19 website', email, message }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === false) throw new Error('send failed');
+        f.reset(); status.textContent = 'Thank you — your message has been sent. We\'ll reply by email.';
+      } catch {
+        status.textContent = 'Sorry, your message could not be sent. Please try again in a moment.';
+      }
+      btn.disabled = false; btn.innerHTML = `Submit ${arrow}`;
+    } else {
+      const body = `${message}\n\n— Sent from the LIMITED 19 website by ${email}`;
+      location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('LIMITED 19 — inquiry')}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with your message ready — press send to reach us.';
+    }
+  });
+}
 
 /* ----- Private access (kept from the original site) ----- */
 views.access = () => ({
