@@ -31,14 +31,25 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "limited19-preview.vercel.app"
         }
       ],
-      "destination": "https://limited19.ri3ostudio.com/:path*",
+      "destination": "https://limited19.ri3ostudio.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "limited19-preview.vercel.app"
+        }
+      ],
+      "destination": "https://limited19.ri3ostudio.com/:path+",
       "permanent": true
     }
   ]
