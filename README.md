@@ -40,12 +40,16 @@ as `?color=charcoal`, is saved with the bag line, and each colour is a separate 
 | Product | Colours | Photography |
 |---|---|---|
 | The Form Knit | Stone, Black, Charcoal | all three |
-| The Structure Knit | Charcoal, Stone, Black | Black only (the existing photos show the black knit) |
-| The Everyday Layer | Black, Stone, Charcoal | Black only |
-| The Soft Form | Oat, Stone, Black, Charcoal | Oat only |
+| The Structure Knit | Charcoal, Stone, Black | all three |
+| The Everyday Layer | Black, Stone, Charcoal | all three |
+| The Soft Form | Oat, Stone, Black, Charcoal | Oat, Black, Charcoal — **Stone still missing** |
+
+Variant files live in `assets/products/<slug>/` (e.g. `structure-knit-stone.webp`). The Stone/Charcoal/Black variants for
+Structure, Everyday and Soft were cut from the supplied lookbook images (originals in `src/originals/`); most are ~400–500px
+wide, so higher-resolution exports will look sharper on large screens.
 
 To add photography: save `assets/products/<slug>/<colour>.webp` (portrait), then add one line to that product's
-`images`, e.g. `STONE: localShots('the-soft-form', 'stone', 1200, 1600)`. Nothing else needs changing.
+`images`, e.g. `STONE: [shot('the-soft-form/soft-form-stone', 1200, 1500, '50% 40%', 'Front')]`. Nothing else needs changing.
 Keep original files in `src/originals/<slug>/` (not deployed).
 
 ## Verified product information (from the original site)

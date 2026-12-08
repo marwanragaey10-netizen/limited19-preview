@@ -65,6 +65,8 @@ const localShots = (slug, colour, w, h) => [
   { src: `/assets/products/${slug}/${colour}.webp`, w, h, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
   { src: `/assets/products/${slug}/${colour}.webp`, w, h, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
 ];
+// One local shot: src under assets/products/<slug>/, intrinsic size, focus point, optional zoom.
+const shot = (path, w, h, pos, label, zoom) => ({ src: `/assets/products/${path}.webp`, w, h, pos, label, ...(zoom ? { zoom } : {}) });
 const PRODUCTS = [
   {
     slug: 'the-form-knit', code: 'L19 / 001', name: 'The Form Knit', price: 750,
@@ -93,6 +95,16 @@ const PRODUCTS = [
         { id: PHOTO.structure, fp: [0.5, 0.8, 2], label: 'Texture' },
         { id: PHOTO.structure2, fp: [0.42, 0.55, 1.7], label: 'Detail' },
       ],
+      STONE: [
+        shot('the-structure-knit/structure-knit-stone', 1024, 1536, '50% 22%', 'Front'),
+        shot('the-structure-knit/structure-knit-stone-2', 404, 505, '50% 30%', 'Close'),
+        shot('the-structure-knit/structure-knit-stone', 1024, 1536, '42% 52%', 'Texture', 1.9),
+      ],
+      CHARCOAL: [
+        shot('the-structure-knit/structure-knit-charcoal', 404, 506, '50% 30%', 'Seated'),
+        shot('the-structure-knit/structure-knit-charcoal-2', 268, 505, '50% 25%', 'Front'),
+        shot('the-structure-knit/structure-knit-charcoal', 404, 506, '50% 50%', 'Texture', 1.7),
+      ],
     },
     short: 'A clean shape with a deliberate weight.',
     description: 'A clean shape with a deliberate weight. Nothing added without a reason.',
@@ -107,6 +119,16 @@ const PRODUCTS = [
         { id: PHOTO.everyday, fp: [0.5, 0.5, 2], label: 'Texture' },
         { id: PHOTO.everyday, fp: [0.62, 0.42, 1.6], label: 'Detail' },
       ],
+      STONE: [
+        shot('the-everyday-layer/everyday-layer-stone', 343, 505, '50% 30%', 'Front'),
+        shot('the-everyday-layer/everyday-layer-stone', 343, 505, '50% 48%', 'Texture', 1.8),
+        shot('the-everyday-layer/everyday-layer-stone', 343, 505, '68% 55%', 'Detail', 1.6),
+      ],
+      CHARCOAL: [
+        shot('the-everyday-layer/everyday-layer-charcoal', 316, 505, '50% 30%', 'Front'),
+        shot('the-everyday-layer/everyday-layer-charcoal', 316, 505, '50% 48%', 'Texture', 1.8),
+        shot('the-everyday-layer/everyday-layer-charcoal', 316, 505, '68% 55%', 'Detail', 1.6),
+      ],
     },
     short: 'An understated layer built for repeat wear.',
     description: 'An understated layer built around comfort, proportion and repeat wear.',
@@ -120,6 +142,16 @@ const PRODUCTS = [
         { id: PHOTO.soft, label: 'Front' },
         { id: PHOTO.soft, fp: [0.45, 0.55, 1.9], label: 'Texture' },
         { id: PHOTO.soft, fp: [0.3, 0.75, 1.6], label: 'Detail' },
+      ],
+      BLACK: [
+        shot('the-soft-form/soft-form-black', 404, 505, '50% 40%', 'Front'),
+        shot('the-soft-form/soft-form-black', 404, 505, '62% 45%', 'Texture', 1.8),
+        shot('the-soft-form/soft-form-black', 404, 505, '25% 70%', 'Detail', 1.6),
+      ],
+      CHARCOAL: [
+        shot('the-soft-form/soft-form-charcoal', 404, 506, '50% 40%', 'Front'),
+        shot('the-soft-form/soft-form-charcoal', 404, 506, '62% 45%', 'Texture', 1.8),
+        shot('the-soft-form/soft-form-charcoal', 404, 506, '25% 70%', 'Detail', 1.6),
       ],
     },
     short: 'Soft in feel. Strong in form.',
