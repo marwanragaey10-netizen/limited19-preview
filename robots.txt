@@ -3,4 +3,4 @@ Allow: /
 Disallow: /checkout
 Disallow: /order/
 Disallow: /access
-Sitemap: https://limited19-preview.vercel.app/sitemap.xml
+Sitemap: https://limited19.ri3ostudio.com/sitemap.xml
