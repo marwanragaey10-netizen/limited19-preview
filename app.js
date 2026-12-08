@@ -54,29 +54,29 @@ const COLORS = {
 // Names, codes, prices, descriptions, sizes and colours come from the
 // original LIMITED 19 site. Each piece is offered in its own colour plus the
 // Stone / Black / Charcoal palette the original store offered.
+//
+// IMAGES — `images` maps a colour to that colour's gallery. Only add an entry
+// when the photography genuinely shows that colour of that piece. Colours with
+// no entry fall back to `pictured` and the page says so ("shown in …").
+// To add photography later: drop files in assets/products/<slug>/<colour>.webp
+// and add an entry, e.g. STONE: [ localShot('<slug>', 'stone', 1200, 1600) ].
+const localShots = (slug, colour, w, h) => [
+  { src: `/assets/products/${slug}/${colour}.webp`, w, h, pos: '50% 18%', label: 'Front' },
+  { src: `/assets/products/${slug}/${colour}.webp`, w, h, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
+  { src: `/assets/products/${slug}/${colour}.webp`, w, h, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
+];
 const PRODUCTS = [
   {
     slug: 'the-form-knit', code: 'L19 / 001', name: 'The Form Knit', price: 750,
-    colors: ['STONE', 'BLACK', 'CHARCOAL'], pictured: 'STONE', tone: 'light',
-    photo: PHOTO.form, hover: { id: PHOTO.form, fp: [0.5, 0.7, 2] },
-    gallery: [
-      { id: PHOTO.form, label: 'Front' },
-      { id: PHOTO.form, fp: [0.5, 0.72, 2.1], label: 'Texture' },
-      { id: PHOTO.form, fp: [0.36, 0.62, 1.6], label: 'Detail' },
-    ],
-    // Colour-specific photography (local assets). Colours not listed here,
-    // such as Stone, use the default gallery above.
-    variants: {
-      BLACK: [
-        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '50% 18%', label: 'Front' },
-        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
-        { src: '/assets/products/the-form-knit/black.webp', w: 506, h: 1024, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
+    colors: ['STONE', 'BLACK', 'CHARCOAL'], pictured: 'STONE', tone: 'light', photo: PHOTO.form,
+    images: {
+      STONE: [
+        { id: PHOTO.form, label: 'Front' },
+        { id: PHOTO.form, fp: [0.5, 0.72, 2.1], label: 'Texture' },
+        { id: PHOTO.form, fp: [0.36, 0.62, 1.6], label: 'Detail' },
       ],
-      CHARCOAL: [
-        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '50% 18%', label: 'Front' },
-        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '30% 50%', zoom: 1.7, label: 'Texture' },
-        { src: '/assets/products/the-form-knit/charcoal.webp', w: 509, h: 1024, pos: '62% 58%', zoom: 1.6, label: 'Detail' },
-      ],
+      BLACK: localShots('the-form-knit', 'black', 506, 1024),
+      CHARCOAL: localShots('the-form-knit', 'charcoal', 509, 1024),
     },
     short: 'A considered silhouette. Quiet texture.',
     description: 'A considered silhouette. Quiet texture. Designed to become part of your everyday uniform.',
@@ -84,40 +84,44 @@ const PRODUCTS = [
   },
   {
     slug: 'the-structure-knit', code: 'L19 / 002', name: 'The Structure Knit', price: 890,
-    colors: ['CHARCOAL', 'STONE', 'BLACK'], pictured: 'CHARCOAL', tone: 'dark',
-    photo: PHOTO.structure, hover: { id: PHOTO.structure2 },
-    gallery: [
-      { id: PHOTO.structure, label: 'Front' },
-      { id: PHOTO.structure2, label: 'Seated' },
-      { id: PHOTO.structure, fp: [0.5, 0.8, 2], label: 'Texture' },
-      { id: PHOTO.structure2, fp: [0.42, 0.55, 1.7], label: 'Detail' },
-    ],
+    // Listed colour is Charcoal, but the existing photographs show the Black knit.
+    colors: ['CHARCOAL', 'STONE', 'BLACK'], pictured: 'BLACK', tone: 'dark', photo: PHOTO.structure,
+    images: {
+      BLACK: [
+        { id: PHOTO.structure, label: 'Front' },
+        { id: PHOTO.structure2, label: 'Seated' },
+        { id: PHOTO.structure, fp: [0.5, 0.8, 2], label: 'Texture' },
+        { id: PHOTO.structure2, fp: [0.42, 0.55, 1.7], label: 'Detail' },
+      ],
+    },
     short: 'A clean shape with a deliberate weight.',
     description: 'A clean shape with a deliberate weight. Nothing added without a reason.',
     details: ['Clean, structured shape', 'Deliberate weight', 'Nothing added without a reason'],
   },
   {
     slug: 'the-everyday-layer', code: 'L19 / 003', name: 'The Everyday Layer', price: 820,
-    colors: ['BLACK', 'STONE', 'CHARCOAL'], pictured: 'BLACK', tone: 'dark',
-    photo: PHOTO.everyday, hover: { id: PHOTO.everyday, fp: [0.5, 0.48, 2] },
-    gallery: [
-      { id: PHOTO.everyday, label: 'Front' },
-      { id: PHOTO.everyday, fp: [0.5, 0.5, 2], label: 'Texture' },
-      { id: PHOTO.everyday, fp: [0.62, 0.42, 1.6], label: 'Detail' },
-    ],
+    colors: ['BLACK', 'STONE', 'CHARCOAL'], pictured: 'BLACK', tone: 'dark', photo: PHOTO.everyday,
+    images: {
+      BLACK: [
+        { id: PHOTO.everyday, label: 'Front' },
+        { id: PHOTO.everyday, fp: [0.5, 0.5, 2], label: 'Texture' },
+        { id: PHOTO.everyday, fp: [0.62, 0.42, 1.6], label: 'Detail' },
+      ],
+    },
     short: 'An understated layer built for repeat wear.',
     description: 'An understated layer built around comfort, proportion and repeat wear.',
     details: ['Understated layer', 'Built around comfort and proportion', 'Made for repeat wear'],
   },
   {
     slug: 'the-soft-form', code: 'L19 / 004', name: 'The Soft Form', price: 950,
-    colors: ['OAT', 'STONE', 'BLACK', 'CHARCOAL'], pictured: 'OAT', tone: 'light',
-    photo: PHOTO.soft, hover: { id: PHOTO.soft, fp: [0.45, 0.55, 1.9] },
-    gallery: [
-      { id: PHOTO.soft, label: 'Front' },
-      { id: PHOTO.soft, fp: [0.45, 0.55, 1.9], label: 'Texture' },
-      { id: PHOTO.soft, fp: [0.3, 0.75, 1.6], label: 'Detail' },
-    ],
+    colors: ['OAT', 'STONE', 'BLACK', 'CHARCOAL'], pictured: 'OAT', tone: 'light', photo: PHOTO.soft,
+    images: {
+      OAT: [
+        { id: PHOTO.soft, label: 'Front' },
+        { id: PHOTO.soft, fp: [0.45, 0.55, 1.9], label: 'Texture' },
+        { id: PHOTO.soft, fp: [0.3, 0.75, 1.6], label: 'Detail' },
+      ],
+    },
     short: 'Soft in feel. Strong in form.',
     description: 'Soft in feel. Strong in form. The final piece of the first collection.',
     details: ['Soft in feel', 'Strong, defined form', 'The final piece of Drop 01'],
@@ -168,22 +172,28 @@ function pic(id, { alt = '', ratio = 1.25, fp, sizes = '100vw', eager = false, c
 document.addEventListener('pointerover', e => {
   const c = e.pointerType === 'mouse' && e.target.closest && e.target.closest('.card');
   if (!c) return;
-  c.querySelectorAll('img[data-src]').forEach(i => { i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  c.querySelectorAll('img[data-src]').forEach(i => { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; i.removeAttribute('data-src'); });
 }, { passive: true });
-// Product imagery per colour: a variant gallery when the piece has one, else the default.
-const galleryFor = (p, color) => (p.variants && p.variants[color]) || p.gallery;
+// ---- Colour variants ----
+const hasPhotos = (p, color) => !!(color && p.images[color]);
+const shownColor = (p, color) => (hasPhotos(p, color) ? color : p.pictured);   // colour the photos actually show
+const galleryFor = (p, color) => p.images[shownColor(p, color)];
+const colorParam = () => (new URLSearchParams(location.search).get('color') || '').toUpperCase();
+const productUrl = (p, color) => `/product/${p.slug}${color ? `?color=${color.toLowerCase()}` : ''}`;
+// Short honest note when a colour has no photography yet (null when it does).
+const missingNote = (p, color) => (color && !hasPhotos(p, color) ? `${cap(color)} photography coming soon — shown in ${cap(p.pictured)}` : null);
 // One gallery shot: local variant asset (src) or Unsplash photo (id).
-function shotPic(s, { alt = '', sizes = '100vw', eager = false, cls = '', contain = false } = {}) {
-  if (!s.src) return pic(s.id, { alt, fp: s.fp, sizes, eager, cls, widths: contain ? [800, 1200, 1600, 2000] : undefined });
+function shotPic(s, { alt = '', sizes = '100vw', eager = false, cls = '', contain = false, defer = false, widths } = {}) {
+  if (!s.src) return pic(s.id, { alt, fp: s.fp, sizes, eager, cls, defer, widths: widths || (contain ? [800, 1200, 1600, 2000] : undefined) });
   const style = contain ? '' : ` style="--pos:${s.pos || '50% 50%'};--zoom:${s.zoom || 1}"`;
-  return `<div class="frame ${cls}"><img class="local${contain ? ' contain' : ''}${s.zoom && !contain ? ' zoomed' : ''}" src="${s.src}" width="${s.w}" height="${s.h}" alt="${esc(alt)}"${style} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
+  const a = defer ? `data-src="${s.src}"` : `src="${s.src}"`;
+  return `<div class="frame ${cls}"><img class="local${contain ? ' contain' : ''}${s.zoom && !contain ? ' zoomed' : ''}" ${a} width="${s.w}" height="${s.h}" alt="${esc(alt)}"${style} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 }
 const galleryButtons = (p, G) => G.map((s, i) => `<button type="button" data-i="${i}" aria-label="View ${s.label.toLowerCase()} image larger">${shotPic(s, { alt: `${p.name} — ${s.label.toLowerCase()}`, eager: i === 0, sizes: i === 0 ? '(max-width: 699px) 100vw, (max-width: 1023px) 72vw, min(55vw, 820px)' : '(max-width: 699px) 100vw, (max-width: 1023px) 72vw, min(27vw, 410px)' })}</button>`).join('');
 const galleryBars = G => G.map((_, i) => `<span class="${i ? '' : 'on'}"></span>`).join('');
 // Small thumbnail (bag, checkout) that matches the chosen colour.
 function thumb(p, color, { alt = '', sizes = '92px' } = {}) {
-  const v = p.variants && p.variants[color];
-  return v ? shotPic(v[0], { alt, sizes }) : pic(p.photo, { alt, sizes, widths: [200, 300, 400] });
+  return shotPic(galleryFor(p, color)[0], { alt, sizes, widths: [200, 300, 400] });
 }
 
 // Art-directed hero: landscape crop for wide screens, portrait crop for phones.
@@ -225,22 +235,43 @@ function setQty(key, qty) {
 /* --------------------------------------------------------------------------
    5. VIEWS
    -------------------------------------------------------------------------- */
+function cardMedia(p, color, sizes) {
+  const G = galleryFor(p, color), c = shownColor(p, color);
+  return `${shotPic(G[0], { alt: `${p.name} in ${cap(c)}`, sizes, cls: 'main' })}
+      ${G[1] ? shotPic(G[1], { alt: '', sizes, cls: 'alt', defer: true }) : ''}`;
+}
 function card(p, i, { sizes = '(max-width: 1099px) 50vw, min(24vw, 340px)' } = {}) {
   return `
-  <article class="card rv ${i % 2 ? 'd1' : ''}">
+  <article class="card rv ${i % 2 ? 'd1' : ''}" data-slug="${p.slug}" data-sizes="${sizes}">
     <a class="card-media" href="/product/${p.slug}" data-link aria-label="${esc(p.name)} — ${money(p.price)}">
       <span class="card-num">${p.code}</span>
-      ${pic(p.photo, { alt: `${p.name} in ${cap(p.pictured)}`, sizes, cls: 'main' })}
-      ${pic(p.hover.id, { alt: '', sizes, fp: p.hover.fp, cls: 'alt', defer: true })}
+      <span class="card-imgs">${cardMedia(p, null, sizes)}</span>
       <span class="card-cta">View piece ${arrow}</span>
     </a>
     <div class="card-info">
       <h3><a href="/product/${p.slug}" data-link>${esc(p.name)}</a></h3>
       <span class="price">${money(p.price)}</span>
       <p class="sub">${esc(p.short)}</p>
-      <div class="card-meta">${dots(p.colors)}<span class="label">${p.colors.length} colours · S–XL</span></div>
+      <div class="card-meta">
+        <div class="card-swatches" role="radiogroup" aria-label="${esc(p.name)} colour">${p.colors.map(c => `<button type="button" class="cswatch" role="radio" aria-checked="false" data-color="${c}" aria-label="${cap(c)}" title="${cap(c)}"><i style="background:${COLORS[c]}"></i></button>`).join('')}</div>
+        <span class="label card-color" aria-live="polite">${p.colors.length} colours · S–XL</span>
+      </div>
     </div>
   </article>`;
+}
+// Card swatches: update the card image only when that colour has photography,
+// and carry the colour to the product page.
+function selectCardColor(cardEl, color) {
+  const p = bySlug[cardEl.dataset.slug]; if (!p) return;
+  const prev = cardEl.dataset.color || null;
+  cardEl.dataset.color = color;
+  $$('.cswatch', cardEl).forEach(b => b.setAttribute('aria-checked', String(b.dataset.color === color)));
+  $$('a[data-link]', cardEl).forEach(a => a.setAttribute('href', productUrl(p, color)));
+  $('.card-color', cardEl).textContent = hasPhotos(p, color) ? cap(color) : `${cap(color)} · shown in ${cap(p.pictured)}`;
+  if (shownColor(p, color) !== shownColor(p, prev)) {
+    $('.card-imgs', cardEl).innerHTML = cardMedia(p, color, cardEl.dataset.sizes);
+    afterRender();
+  }
 }
 
 const views = {};
@@ -409,9 +440,10 @@ views.product = (slug) => {
     <section class="pdp">
       <div class="gallery-wrap">
         <div class="gallery" id="gallery" aria-label="${esc(p.name)} images">
-          ${galleryButtons(p, p.gallery)}
+          ${galleryButtons(p, galleryFor(p, null))}
         </div>
-        <div class="gallery-nav" aria-hidden="true">${galleryBars(p.gallery)}</div>
+        <div class="gallery-nav" aria-hidden="true">${galleryBars(galleryFor(p, null))}</div>
+        <p class="shown-chip" id="shownChip" hidden></p>
       </div>
 
       <div class="buy" id="buy">
@@ -424,6 +456,7 @@ views.product = (slug) => {
 
         <div class="opt" id="optColor">
           <div class="opt-head"><span class="label">Colour <b id="colorName">— select</b></span><span class="fine" id="pictured" aria-live="polite">Pictured: ${cap(p.pictured)}</span></div>
+          <p class="fine missing-note" id="missingNote" hidden></p>
           <div class="swatches" role="radiogroup" aria-label="Colour">
             ${p.colors.map(c => `<button type="button" class="swatch" role="radio" aria-checked="false" data-color="${c}" aria-label="${cap(c)}" title="${cap(c)}"><i style="background:${COLORS[c]}"></i></button>`).join('')}
           </div>
@@ -473,7 +506,7 @@ views.product = (slug) => {
     </div>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-      <div class="lb-head"><span class="label" id="lbCount">1 / ${p.gallery.length}</span><button class="icon-btn" id="lbClose" type="button">Close</button></div>
+      <div class="lb-head"><span class="label" id="lbCount">1 / ${galleryFor(p, null).length}</span><button class="icon-btn" id="lbClose" type="button">Close</button></div>
       <div class="lb-stage" id="lbStage"></div>
     </div>`,
     mount: () => mountProduct(p),
@@ -484,13 +517,16 @@ function mountProduct(p) {
   const sel = { color: null, size: null, qty: 1 };
   const optC = $('#optColor'), optS = $('#optSize');
 
-  $$('.swatch').forEach(b => b.addEventListener('click', () => {
-    sel.color = b.dataset.color;
-    $$('.swatch').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-    $('#colorName').textContent = `— ${cap(sel.color)}`;
+  function selectColor(color, { updateUrl = true } = {}) {
+    if (!p.colors.includes(color)) return;
+    sel.color = color;
+    $$('.swatch').forEach(x => x.setAttribute('aria-checked', String(x.dataset.color === color)));
+    $('#colorName').textContent = `— ${cap(color)}`;
     optC.classList.remove('invalid'); sync();
-    showGallery(sel.color);
-  }));
+    showGallery(color);
+    if (updateUrl) { try { history.replaceState(history.state, '', productUrl(p, color) + location.hash); } catch { /* ignore */ } }
+  }
+  $$('.swatch').forEach(b => b.addEventListener('click', () => selectColor(b.dataset.color)));
   $$('.size').forEach(b => b.addEventListener('click', () => {
     sel.size = b.dataset.size;
     $$('.size').forEach(x => x.setAttribute('aria-checked', String(x === b)));
@@ -547,13 +583,15 @@ function mountProduct(p) {
 
   // Gallery: colour switching, mobile swipe indicator, desktop lightbox
   const gal = $('#gallery');
-  let G = p.gallery;
-  // Preload the first image of each colour variant so switching is instant.
-  Object.values(p.variants || {}).forEach(v => { const im = new Image(); im.src = v[0].src; });
+  let G = galleryFor(p, null);
+  // Preload the first local image of each colour so switching is instant.
+  Object.values(p.images).forEach(v => { if (v[0].src) { const im = new Image(); im.src = v[0].src; } });
   function showGallery(color) {
     const next = galleryFor(p, color);
-    const hasOwn = !!(p.variants && p.variants[color]);
-    $('#pictured').textContent = `Pictured: ${cap(hasOwn ? color : p.pictured)}`;
+    const note = missingNote(p, color);
+    $('#pictured').textContent = `Pictured: ${cap(shownColor(p, color))}`; $('#pictured').hidden = !!note;
+    $('#missingNote').hidden = !note; $('#missingNote').textContent = note || '';
+    $('#shownChip').hidden = !note; $('#shownChip').textContent = note ? `Shown in ${cap(p.pictured)}` : '';
     if (next === G) return;
     G = next;
     gal.classList.add('swapping');
@@ -597,6 +635,10 @@ function mountProduct(p) {
   };
   document.addEventListener('keydown', onKey);
   cleanups.push(() => document.removeEventListener('keydown', onKey));
+
+  // A colour chosen on a product card (or a shared link) arrives as ?color=
+  const pre = colorParam();
+  if (p.colors.includes(pre)) selectColor(pre, { updateUrl: false });
 }
 
 /* ----- Size guide modal (shared) ----- */
@@ -728,7 +770,7 @@ function mountCheckout() {
   const draw = () => {
     const sub = bagSubtotal();
     $('#coDetail').innerHTML = `
-      ${bag.map(l => { const p = bySlug[l.slug]; return `<div class="co-line"><div class="frame"><span class="q">${l.qty}</span><img src="${(p.variants && p.variants[l.color]) ? p.variants[l.color][0].src : src(p.photo, 200)}" alt="" class="is-loaded${(p.variants && p.variants[l.color]) ? ' local' : ''}" style="--pos:50% 18%"></div><div><h3>${esc(p.name)}</h3><small>${cap(l.color)} · ${l.size}</small></div><span class="price">${money(p.price * l.qty)}</span></div>`; }).join('')}
+      ${bag.map(l => { const p = bySlug[l.slug]; return `<div class="co-line"><div class="frame"><span class="q">${l.qty}</span>${(() => { const s0 = galleryFor(p, l.color)[0]; return s0.src ? `<img src="${s0.src}" alt="" class="is-loaded local" style="--pos:${s0.pos}">` : `<img src="${src(s0.id, 200, 1.25, s0.fp)}" alt="" class="is-loaded">`; })()}</div><div><h3>${esc(p.name)}</h3><small>${cap(l.color)} · ${l.size}</small></div><span class="price">${money(p.price * l.qty)}</span></div>`; }).join('')}
       <div class="co-sums">
         <div class="sum-row"><span>Subtotal</span><strong>${money(sub)}</strong></div>
         <div class="sum-row"><span>Delivery${form.gov.value ? ` — ${esc(form.gov.value)}` : ''}</span><span>Confirmed by phone</span></div>
@@ -968,7 +1010,7 @@ function render(path, hash) {
 function navigate(url) {
   const u = new URL(url, location.origin);
   const samePage = u.pathname === location.pathname;
-  history.pushState({}, '', u.pathname + u.hash);
+  history.pushState({}, '', u.pathname + u.search + u.hash);
   closeMenu(); closeBag(true);
   if (samePage && u.hash) {
     const t = document.getElementById(u.hash.slice(1));
@@ -980,6 +1022,8 @@ function navigate(url) {
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-link]');
   if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) { e.preventDefault(); navigate(a.getAttribute('href')); return; }
+  const cs = e.target.closest('.cswatch');
+  if (cs) { selectCardColor(cs.closest('.card'), cs.dataset.color); return; }
   if (e.target.closest('[data-open-guide]')) { openGuide(); return; }
   if (e.target.closest('[data-open-bag]')) { e.preventDefault(); openBag(); return; }
   const qb = e.target.closest('[data-line-q]');
@@ -1076,6 +1120,13 @@ bagBtn.addEventListener('click', openBag);
 $('#bagClose').addEventListener('click', () => closeBag());
 scrim.addEventListener('click', () => closeBag());
 document.addEventListener('keydown', e => {
+  // Arrow keys move between colour swatches on product cards
+  const g = e.target.closest && e.target.closest('.card-swatches');
+  if (g && ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
+    const items = $$('.cswatch', g), i = items.indexOf(e.target);
+    const n = items[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
+    n.focus(); n.click(); e.preventDefault(); return;
+  }
   if (e.key === 'Escape') {
     if ($('#guide.open')) return closeGuide();
     if (bagEl.classList.contains('open')) return closeBag();
@@ -1099,10 +1150,10 @@ function renderBag() {
   $('#bagBody').innerHTML = `
     ${bag.map(l => { const p = bySlug[l.slug]; return `
     <div class="line">
-      <a href="/product/${p.slug}" data-link>${thumb(p, l.color, { alt: `${p.name} in ${cap(l.color)}` })}</a>
+      <a href="${productUrl(p, l.color)}" data-link>${thumb(p, l.color, { alt: hasPhotos(p, l.color) ? `${p.name} in ${cap(l.color)}` : `${p.name}, shown in ${cap(p.pictured)}` })}</a>
       <div class="line-info">
-        <div class="line-top"><h3><a href="/product/${p.slug}" data-link>${esc(p.name)}</a></h3><span class="price">${money(p.price * l.qty)}</span></div>
-        <span class="line-var">${cap(l.color)} · Size ${l.size} · ${money(p.price)} each</span>
+        <div class="line-top"><h3><a href="${productUrl(p, l.color)}" data-link>${esc(p.name)}</a></h3><span class="price">${money(p.price * l.qty)}</span></div>
+        <span class="line-var">Colour: ${cap(l.color)} · Size: ${l.size} · ${money(p.price)} each</span>${hasPhotos(p, l.color) ? '' : `<span class="line-note">Image shows ${cap(p.pictured)}</span>`}
         <div class="line-ctrl">
           <div class="qty" aria-label="Quantity for ${esc(p.name)}">
             <button type="button" data-line-q="-1" data-key="${l.key}" aria-label="Decrease quantity">−</button>

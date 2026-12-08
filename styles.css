@@ -750,3 +750,24 @@ body.has-mbar .toast { bottom: 92px; }
   .js .rv, .js .rv-img { opacity: 1; transform: none; clip-path: none; }
   .strip-track { animation: none; }
 }
+
+/* ---------- Colour variants ---------- */
+.card-imgs { position: absolute; inset: 0; display: block; }
+.card-swatches { display: flex; align-items: center; gap: 2px; margin-left: -6px; }
+.cswatch { display: grid; place-items: center; width: 28px; height: 28px; border: var(--border) solid transparent; border-radius: 50%; transition: border-color .25s; }
+.cswatch i { width: 12px; height: 12px; border: var(--border) solid rgba(0,0,0,.18); border-radius: 50%; transition: transform .3s var(--ease-out); }
+.cswatch:hover i { transform: scale(1.15); }
+.cswatch[aria-checked="true"] { border-color: var(--ink); }
+.card-color { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.shown-chip { position: absolute; z-index: 3; left: var(--space-2); top: var(--space-2); padding: 7px 10px; background: rgba(243,240,235,.92); font: 500 10px/1 var(--sans); letter-spacing: var(--track-label); text-transform: uppercase; pointer-events: none; }
+.gallery-wrap { position: relative; }
+.missing-note { margin-top: -4px; }
+.line-note { font-size: 11.5px; color: var(--grey); font-style: italic; }
+@media (max-width: 1023px) { .shown-chip { left: calc(var(--pad) + var(--space-2)); } }
+@media (max-width: 699px) {
+  .cswatch { width: 32px; height: 32px; }
+  .card-swatches { margin-left: -9px; }
+  .card[data-color] .card-meta .card-color { display: block; flex-basis: 100%; font-size: 9.5px; white-space: normal; line-height: 1.35; }
+  .card-meta { flex-wrap: wrap; row-gap: 0; }
+  .shown-chip { left: var(--space-2); }
+}

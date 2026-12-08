@@ -30,12 +30,23 @@ pip install playwright && python3 tools/prerender.py   # CHROME_PATH=/path/to/ch
 Each route is rendered to real HTML (content, per-page title/description/canonical, product JSON-LD) so search engines,
 link previews and visitors without JavaScript see the brand and products. The app takes over after load.
 
-## Colour-variant photography
-`PRODUCTS[].variants` maps a colour to its own gallery; colours without an entry use the default `gallery`.
-Selecting a colour swaps the main image and thumbnails (desktop grid, mobile swipe gallery, viewer), and the bag and
-checkout thumbnails follow the chosen colour.
-- The Form Knit: Black → `assets/products/the-form-knit/black.webp`, Charcoal → `charcoal.webp`, Stone → default photography.
-- Originals (PNG, not deployed) are kept in `src/originals/`. Each shot sets `pos` (object-position) and optional `zoom`.
+## Colour variants & photography
+Each product has `images`: a map from colour to that colour's gallery (`PRODUCTS` in app.js). `pictured` names the colour
+shown by default. Selecting a colour — on the product page or on a product card — swaps the images **only if that colour
+has its own entry**; otherwise the existing photos stay and the page says "Charcoal photography coming soon — shown in Black"
+(a "Shown in …" tag sits on the main image; the bag line says "Image shows …"). The chosen colour travels to the product page
+as `?color=charcoal`, is saved with the bag line, and each colour is a separate bag line.
+
+| Product | Colours | Photography |
+|---|---|---|
+| The Form Knit | Stone, Black, Charcoal | all three |
+| The Structure Knit | Charcoal, Stone, Black | Black only (the existing photos show the black knit) |
+| The Everyday Layer | Black, Stone, Charcoal | Black only |
+| The Soft Form | Oat, Stone, Black, Charcoal | Oat only |
+
+To add photography: save `assets/products/<slug>/<colour>.webp` (portrait), then add one line to that product's
+`images`, e.g. `STONE: localShots('the-soft-form', 'stone', 1200, 1600)`. Nothing else needs changing.
+Keep original files in `src/originals/<slug>/` (not deployed).
 
 ## Verified product information (from the original site)
 Names, codes, prices (LE 750 / 890 / 820 / 950), descriptions, sizes S–XL, each piece's colour and the Stone / Black /
